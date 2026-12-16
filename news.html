@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | News Centre</title>
+<style>
+:root{--navy:#10264B;--navy2:#183967;--gold:#F5C400;--bg:#F2F4F8;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243A}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:21px;font-weight:900;color:var(--gold)}
+.sub{font-size:10px;color:#ddd;letter-spacing:1px;margin-top:4px}
+.back{color:var(--gold);border:1px solid var(--gold);padding:10px;border-radius:8px;text-decoration:none;font-size:12px}
+main{max-width:780px;margin:27px auto;padding:0 15px 35px}
+h1{color:var(--navy);font-size:25px;margin-bottom:5px}
+.muted{font-size:13px;color:var(--muted)}
+.card{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:19px;margin:16px 0;box-shadow:0 5px 18px #10264b0b}
+.hero{background:linear-gradient(135deg,#10264B,#183967);color:white;border-radius:15px;padding:24px;border-bottom:4px solid var(--gold)}
+.hero small{color:#e5eaf2;letter-spacing:1px;font-size:11px}
+.hero h2{font-size:23px;margin:12px 0 8px;color:var(--gold)}
+.hero p{font-size:13px;line-height:1.7;color:#e3e9f2}
+.title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filter{border:1px solid #dce2ea;background:white;color:var(--navy);padding:9px 13px;border-radius:20px;font-size:12px;cursor:pointer}
+.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
+.news-item{padding:16px 0;border-bottom:1px solid #e8edf3}
+.news-item:last-child{border:0}
+.tag{display:inline-block;background:#fff4bd;color:#665000;padding:5px 8px;border-radius:5px;font-size:10px;font-weight:bold}
+.news-item h3{color:var(--navy);font-size:16px;margin:10px 0 6px}
+.news-item p{font-size:13px;line-height:1.6;color:#657286;margin:0}
+.date{font-size:11px;color:#8994a5;margin-top:9px}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:13px;border-radius:7px;color:#685514;font-size:12px;line-height:1.6}
+.empty{font-size:13px;color:var(--muted);padding:20px 0;text-align:center}
+footer{background:var(--navy);border-top:3px solid var(--gold);color:white;text-align:center;padding:20px;font-size:11px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="brand">MyBank</div>
+<div class="sub">MLYSA FINANCIAL PLATFORM</div>
+</div>
+<a class="back" href="dashboard-new.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>News Centre</h1>
+<p class="muted">Latest Updates · Berita dan Kemas Kini</p>
+
+<section class="hero">
+<small>MYBANK COMMUNITY INFORMATION</small>
+<h2>Welcome to MyBank News</h2>
+<p>Stay informed with the latest platform updates, community announcements and important information.</p>
+</section>
+
+<div class="filters">
+<button class="filter active" onclick="filterNews('all',this)">All / Semua</button>
+<button class="filter" onclick="filterNews('update',this)">Updates</button>
+<button class="filter" onclick="filterNews('community',this)">Community</button>
+<button class="filter" onclick="filterNews('important',this)">Important</button>
+</div>
+
+<section class="card">
+<div class="title">Latest News / Berita Terkini</div>
+<div id="newsList"></div>
+</section>
+
+<section class="card">
+<div class="title">About News Centre / Mengenai Pusat Berita</div>
+<p class="muted" style="line-height:1.8">
+This page provides information about MyBank platform developments and community activities.
+<br><br>
+Halaman ini menyediakan maklumat mengenai perkembangan platform MyBank dan aktiviti komuniti.
+</p>
+</section>
+
+<div class="notice">
+<strong>INFORMATION NOTICE / NOTIS MAKLUMAT</strong><br>
+News displayed here is sample content for preview purposes. Official announcements will be published by the MyBank management team.
+<br><br>
+Berita yang dipaparkan di sini ialah kandungan contoh untuk tujuan preview. Pengumuman rasmi akan diterbitkan oleh pihak pengurusan MyBank.
+</div>
+</main>
+
+<footer>
+<strong style="color:#F5C400">MYBANK</strong><br>
+MLYSA FINANCIAL PLATFORM<br>
+Community project · Projek komuniti<br>
+© 2026 MyBank. All Rights Reserved.
+</footer>
+
+<script>
+const news=[
+{
+category:"important",
+tag:"IMPORTANT",
+title:"MyBank Platform Information",
+description:"Welcome to MyBank, a community-based virtual financial platform developed for the MLYSA community. Please follow official platform updates.",
+date:"Preview Content"
+},
+{
+category:"update",
+tag:"PLATFORM UPDATE",
+title:"MyBank Development Progress",
+description:"The MyBank team is working on platform improvements, additional services and a more complete user experience.",
+date:"Preview Content"
+},
+{
+category:"community",
+tag:"COMMUNITY",
+title:"Join the MyBank Community",
+description:"Connect with the community to receive information, ask questions and get support from the team.",
+date:"Preview Content"
+},
+{
+category:"important",
+tag:"REMINDER",
+title:"Virtual Balance Notice",
+description:"All balances and transactions shown during the preview phase are demonstrations and do not represent real money.",
+date:"Preview Content"
+}
+];
+
+function renderNews(category){
+ const list=document.getElementById("newsList");
+ list.replaceChildren();
+ const filtered=news.filter(item=>category==="all"||item.category===category);
+ if(!filtered.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="No news available in this category.";
+  list.appendChild(empty);
+  return;
+ }
+ filtered.forEach(item=>{
+  const article=document.createElement("article");
+  article.className="news-item";
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent=item.tag;
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+  const desc=document.createElement("p");
+  desc.textContent=item.description;
+  const date=document.createElement("div");
+  date.className="date";
+  date.textContent=item.date;
+  article.append(tag,title,desc,date);
+  list.appendChild(article);
+ });
+}
+
+function filterNews(category,button){
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderNews(category);
+}
+renderNews("all");
+</script>
+</body>
+</html>

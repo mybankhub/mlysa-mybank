@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyBank | Loan Centre</title>
+<style>
+:root{--navy:#10264B;--gold:#F5C400;--bg:#F2F4F8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243b}
+header{background:var(--navy);color:white;padding:17px 20px;border-bottom:4px solid var(--gold)}
+.head{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;object-fit:contain}
+header h2{margin:0;font-size:19px}
+header small{font-size:10px;letter-spacing:1px;color:#d9e0ed}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:white;border-radius:13px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #10264b0c}
+h3{color:var(--navy);margin:0 0 14px}
+h4{margin:0 0 8px}
+p{line-height:1.5}
+.muted{color:#718096;font-size:13px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d7deea;border-radius:8px;font-size:14px;background:white}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.light{background:#edf1f7;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:#f5f7fb;border-left:4px solid var(--gold);padding:14px;border-radius:9px}
+.stat small{color:#718096}
+.stat strong{display:block;font-size:22px;margin-top:7px;color:var(--navy)}
+.plan{border:1px solid #e0e5ee;border-radius:10px;padding:15px;margin-bottom:10px}
+.plan.active{border:2px solid var(--gold)}
+.tag{background:#fff4cc;color:#755900;padding:5px 9px;border-radius:20px;font-size:11px}
+.status{background:#fff4cc;color:#755900;padding:5px 9px;border-radius:20px;font-size:11px}
+.application{padding:13px 0;border-bottom:1px solid #edf0f5}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:12px;border-radius:7px;font-size:13px}
+.hidden{display:none!important}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px;line-height:1.7}
+@media(max-width:550px){.grid{grid-template-columns:1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="head">
+  <img class="logo" src="mybank-logo.png" onerror="this.style.display='none'">
+  <div>
+   <h2>MyBank Loan Centre</h2>
+   <small>MLYSA FINANCIAL PLATFORM</small>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<div class="card">
+ <h3>Loan Overview</h3>
+ <p class="muted">Explore available virtual community loan facilities.</p>
+ <div class="grid">
+  <div class="stat">
+   <small>Active Loan</small>
+   <strong>RM 0.00</strong>
+  </div>
+  <div class="stat">
+   <small>Pending Applications</small>
+   <strong id="pendingCount">0</strong>
+  </div>
+ </div>
+</div>
+
+<div class="card">
+ <h3>Available Loan Plans</h3>
+
+ <div class="plan">
+  <div class="row">
+   <h4>Personal Community Loan</h4>
+   <span class="tag">STANDARD</span>
+  </div>
+  <p class="muted">For eligible MyBank community members.</p>
+  <strong>Up to RM 5,000</strong>
+ </div>
+
+ <div class="plan">
+  <div class="row">
+   <h4>Community Support Loan</h4>
+   <span class="tag">SUPPORT</span>
+  </div>
+  <p class="muted">For approved community support needs.</p>
+  <strong>Up to RM 2,000</strong>
+ </div>
+
+ <div class="notice">
+  These are proposed virtual community plans. Availability and terms require Management approval.
+ </div>
+</div>
+
+<div class="card">
+ <h3>Apply for a Loan</h3>
+ <p class="muted">Submit an application for Management review. Submission does not guarantee approval.</p>
+
+ <label>Loan Plan</label>
+ <select id="plan">
+  <option value="Personal Community Loan">Personal Community Loan</option>
+  <option value="Community Support Loan">Community Support Loan</option>
+ </select>
+
+ <label>Requested Amount (RM)</label>
+ <input id="amount" type="number" min="1" max="5000" placeholder="Enter requested amount">
+
+ <label>Purpose of Application</label>
+ <textarea id="purpose" maxlength="1000" placeholder="Explain why you are applying..."></textarea>
+
+ <label>Additional Information (Optional)</label>
+ <textarea id="additional" maxlength="1000" placeholder="Additional details..."></textarea>
+
+ <button class="primary" style="width:100%;margin-top:14px" onclick="submitApplication()">Submit Application</button>
+</div>
+
+<div class="card">
+ <h3>My Applications</h3>
+ <div id="applicationList">
+  <p class="muted">No applications submitted yet.</p>
+ </div>
+</div>
+
+<div class="notice">
+ <b>Important:</b> MyBank is a virtual community project, not a real financial institution. Loan applications and balances shown here are demo data only. No real money or credit is provided.
+</div>
+
+</main>
+
+<footer>
+ MyBank Community Platform<br>
+ Sertai server Discord rasmi kami untuk berita dan bantuan.<br>
+ <a href="https://discord.gg/9s3qj6xqk4">Join Our Official Discord Server</a><br>
+ Virtual balances and applications are for community use only.
+</footer>
+
+<script>
+let applications=[];
+
+function submitApplication(){
+ const plan=document.getElementById("plan").value;
+ const amount=Number(document.getElementById("amount").value);
+ const purpose=document.getElementById("purpose").value.trim();
+ const additional=document.getElementById("additional").value.trim();
+
+ const max=plan==="Community Support Loan"?2000:5000;
+
+ if(!Number.isFinite(amount)||amount<=0||amount>max){
+  alert("Please enter a valid amount within the selected plan limit.");
+  return;
+ }
+ if(!purpose){
+  alert("Please explain your application purpose.");
+  return;
+ }
+
+ const application={
+  id:"LN-"+Date.now().toString().slice(-7),
+  plan,
+  amount,
+  purpose,
+  additional,
+  status:"Pending Review",
+  date:new Date().toLocaleString()
+ };
+
+ applications.unshift(application);
+ renderApplications();
+
+ document.getElementById("amount").value="";
+ document.getElementById("purpose").value="";
+ document.getElementById("additional").value="";
+
+ alert("Demo application submitted. Management review is required.");
+}
+
+function renderApplications(){
+ const list=document.getElementById("applicationList");
+ list.replaceChildren();
+
+ document.getElementById("pendingCount").textContent=
+  applications.filter(a=>a.status==="Pending Review").length;
+
+ if(!applications.length){
+  const p=document.createElement("p");
+  p.className="muted";
+  p.textContent="No applications submitted yet.";
+  list.append(p);
+  return;
+ }
+
+ applications.forEach(app=>{
+  const div=document.createElement("div");
+  div.className="application";
+
+  const row=document.createElement("div");
+  row.className="row";
+
+  const title=document.createElement("strong");
+  title.textContent=app.plan;
+
+  const status=document.createElement("span");
+  status.className="status";
+  status.textContent=app.status;
+
+  row.append(title,status);
+
+  const details=document.createElement("p");
+  details.className="muted";
+  details.textContent=app.id+" • RM "+app.amount.toFixed(2);
+
+  const purpose=document.createElement("p");
+  purpose.textContent=app.purpose;
+
+  const date=document.createElement("small");
+  date.className="muted";
+  date.textContent=app.date;
+
+  div.append(row,details,purpose,date);
+  list.append(div);
+ });
+}
+</script>
+
+</body>
+</html>

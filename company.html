@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyBank | Company</title>
+<style>
+:root{--navy:#10264B;--gold:#F5C400;--bg:#F2F4F8;--muted:#718096;--line:#E5EAF1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#17243A}
+header{background:var(--navy);color:white;padding:18px 16px;border-bottom:4px solid var(--gold)}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;object-fit:contain;background:white;border-radius:10px;padding:3px}
+.brand h2{font-size:19px;margin:0}.brand small{font-size:10px;letter-spacing:1px;color:#dce4ef}
+.back{color:white;text-decoration:none;border:1px solid #63738b;padding:9px 12px;border-radius:8px;font-size:12px}
+main{max-width:1050px;margin:25px auto;padding:0 15px}
+h1{color:var(--navy);font-size:26px;margin-bottom:7px}
+.sub{color:var(--muted);font-size:13px;margin-top:0}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;margin:15px 0;box-shadow:0 3px 12px #10264b08}
+h3{color:var(--navy);font-size:17px;margin:0 0 8px}
+p{line-height:1.5}
+.small{font-size:12px;color:var(--muted)}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dce2ea;border-radius:8px;margin:7px 0 13px;font:inherit;font-size:13px}
+textarea{min-height:85px;resize:vertical}
+label{font-size:12px;font-weight:bold;color:#46546a}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;font-size:12px;cursor:pointer}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.danger{background:#FDEBEC;color:#b8323c}
+.soft{background:#edf1f7;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hidden{display:none!important}
+.stat{background:#f5f7fa;border-radius:9px;padding:14px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;margin-top:7px;color:var(--navy);font-size:20px}
+.member,.invite,.permission{border-top:1px solid var(--line);padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.member:first-of-type,.invite:first-of-type{border-top:0}
+.member strong,.invite strong{font-size:13px}
+.member small,.invite small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.tag{font-size:10px;background:#edf1f7;color:var(--navy);padding:6px 9px;border-radius:20px;font-weight:bold}
+.notice{background:#fff8d9;border:1px solid #f1df8d;padding:12px;border-radius:9px;color:#725b00;font-size:12px;line-height:1.5}
+.permission label{font-weight:normal;font-size:13px}
+.permission input{width:18px;margin:0}
+footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:11px;line-height:1.7}
+footer a{color:var(--navy);font-weight:bold}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:15px}.member,.invite{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div class="brand">
+<img src="mybank-logo.png" class="logo" onerror="this.style.display='none'" alt="MyBank">
+<div><h2>MyBank</h2><small>MLYSA FINANCIAL PLATFORM</small></div>
+</div>
+<a href="dashboard-new.html" class="back">← Dashboard</a>
+</div>
+</header>
+
+<main>
+<h1>Company Centre</h1>
+<p class="sub">Create and manage your virtual company within MyBank.</p>
+
+<div class="notice">
+Company membership is invitation-only. Users cannot join a company without an authorised invitation.
+</div>
+
+<section class="card" id="createSection">
+<h3>Create a Company</h3>
+<p class="small">Set up your company's identity and description.</p>
+<form id="createForm">
+<label>Company Name</label>
+<input id="companyName" required maxlength="60" placeholder="Enter company name">
+<label>Company Logo URL (optional)</label>
+<input id="companyLogo" placeholder="https://example.com/logo.png">
+<label>Company Description</label>
+<textarea id="companyDesc" required maxlength="500" placeholder="Describe your company..."></textarea>
+<button class="primary">Create Company</button>
+</form>
+</section>
+
+<section id="companyArea" class="hidden">
+<div class="card">
+<div style="display:flex;align-items:center;gap:14px">
+<img id="displayLogo" style="width:58px;height:58px;object-fit:contain;border-radius:10px;background:#f2f4f8;padding:5px" alt="Company logo">
+<div>
+<h2 id="displayName" style="color:#10264B;margin:0 0 5px;font-size:21px"></h2>
+<span class="tag">ACTIVE COMPANY</span>
+</div>
+</div>
+<p id="displayDesc" class="small"></p>
+</div>
+
+<div class="grid" id="financeArea">
+<div class="stat"><small>Company Virtual Balance</small><strong id="companyBalance">RM 0.00</strong></div>
+<div class="stat"><small>Total Members</small><strong id="memberCount">1</strong></div>
+</div>
+
+<section class="card">
+<h3>Company Navigation</h3>
+<div class="grid">
+<button class="soft" onclick="showPanel('overview')">Overview</button>
+<button class="soft" onclick="showPanel('announcements')">Announcements</button>
+<button class="soft" onclick="showPanel('members')">Members</button>
+<button class="soft" onclick="showPanel('invitations')">Invitations</button>
+<button class="soft" onclick="showPanel('finance')">Company Finance</button>
+<button class="soft" onclick="showPanel('permissions')">Role Permissions</button>
+</div>
+</section>
+
+<section class="card" id="overviewPanel">
+<h3>Company Overview</h3>
+<p class="small">Welcome to your company workspace.</p>
+<p id="overviewText"></p>
+</section>
+
+<section class="card hidden" id="announcementsPanel">
+<h3>Company Announcements</h3>
+<p class="small">Official announcements from company management.</p>
+<div id="announcementList">No announcements yet.</div>
+</section>
+
+<section class="card hidden" id="membersPanel">
+<h3>Company Members</h3>
+<p class="small">Current company membership.</p>
+<div id="memberList"></div>
+</section>
+
+<section class="card hidden" id="invitationsPanel">
+<h3>Invite a MyBank User</h3>
+<p class="small">Only authorised company management can send invitations.</p>
+<label>MyBank Account ID / Username</label>
+<input id="inviteUser" placeholder="Enter exact account username">
+<label>Assign Role</label>
+<select id="inviteRole">
+<option value="Basic Staff">Basic Staff</option>
+<option value="Pro">Pro</option>
+<option value="Admin">Admin</option>
+</select>
+<button class="primary" onclick="sendInvite()">Send Invitation</button>
+<h3 style="margin-top:25px">Pending Invitations</h3>
+<div id="pendingList"></div>
+<h3 style="margin-top:25px">My Invitations</h3>
+<div id="receivedList"></div>
+</section>
+
+<section class="card hidden" id="financePanel">
+<h3>Company Finance</h3>
+<p class="small">Company funds are virtual and must come from a member's personal MyBank virtual balance.</p>
+<div class="stat"><small>Company Balance</small><strong id="financeBalance">RM 0.00</strong></div>
+<label>Deposit Amount (RM)</label>
+<input id="depositAmount" type="number" min="1" step="0.01" placeholder="0.00">
+<button class="primary" onclick="depositFunds()">Deposit from Personal Wallet</button>
+</section>
+
+<section class="card hidden" id="permissionsPanel">
+<h3>Role Permissions</h3>
+<p class="small">The Owner controls access. Basic Staff can only view company description and announcements.</p>
+<label>Select Role</label>
+<select id="permissionRole" onchange="renderPermissions()">
+<option>Basic Staff</option><option>Pro</option><option>Admin</option>
+</select>
+<div id="permissionList"></div>
+<button class="primary" onclick="savePermissions()">Save Role Permissions</button>
+</section>
+</section>
+
+<section class="card" id="rolePreview">
+<h3>Access Preview</h3>
+<p class="small">Preview what each role is allowed to see. This is a demonstration, not a real account switch.</p>
+<select id="previewRole" onchange="previewAccess()">
+<option value="Owner">Owner</option>
+<option value="Admin">Admin</option>
+<option value="Pro">Pro</option>
+<option value="Basic Staff">Basic Staff</option>
+</select>
+<p id="previewText" class="small">Owner: full company control in this preview.</p>
+</section>
+</main>
+
+<footer>
+<strong>MyBank</strong><br>
+Sertai server Discord rasmi kami untuk berita dan bantuan.<br>
+<a href="https://discord.gg/9s3qj6xqk4" target="_blank">Join our Discord Server</a><br><br>
+MyBank is a community project, not a real financial institution.
+Virtual balances and transactions are for community use only.
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let company=null;
+let members=[{user:"Company Owner",role:"Owner"}];
+let invitations=[];
+let permissions={
+"Basic Staff":{description:true,announcements:true,viewBalance:false,deposit:false,transactions:false,manageMembers:false,invite:false},
+"Pro":{description:true,announcements:true,viewBalance:false,deposit:false,transactions:false,manageMembers:false,invite:false},
+"Admin":{description:true,announcements:true,viewBalance:false,deposit:false,transactions:false,manageMembers:false,invite:false}
+};
+const permissionNames={
+description:"View Company Description",
+announcements:"View Company Announcements",
+viewBalance:"View Company Balance",
+deposit:"Deposit Company Funds",
+transactions:"View Company Transactions",
+manageMembers:"Manage Company Members",
+invite:"Invite New Members"
+};
+
+function showPanel(name){
+["overview","announcements","members","invitations","finance","permissions"].forEach(p=>{
+$(p+"Panel").classList.toggle("hidden",p!==name);
+});
+}
+
+$("createForm").addEventListener("submit",e=>{
+e.preventDefault();
+if(company){alert("A company has already been created in this preview.");return;}
+company={
+name:$("companyName").value.trim(),
+logo:$("companyLogo").value.trim(),
+description:$("companyDesc").value.trim(),
+balance:0
+};
+$("createSection").classList.add("hidden");
+$("companyArea").classList.remove("hidden");
+$("rolePreview").classList.add("hidden");
+renderCompany();
+});
+
+function renderCompany(){
+$("displayName").textContent=company.name;
+$("displayDesc").textContent=company.description;
+$("overviewText").textContent=company.description;
+$("displayLogo").src=company.logo||"mybank-logo.png";
+$("companyBalance").textContent="RM "+company.balance.toFixed(2);
+$("financeBalance").textContent="RM "+company.balance.toFixed(2);
+$("memberCount").textContent=members.length;
+renderMembers();
+renderInvitations();
+}
+
+function currentRole(){
+return $("previewRole").value;
+}
+
+function can(permission){
+let role=currentRole();
+if(role==="Owner")return true;
+if(role==="Basic Staff")return permission==="description"||permission==="announcements";
+return !!permissions[role]?.[permission];
+}
+
+function sendInvite(){
+if(!company){alert("Create a company first.");return;}
+if(!can("invite")){alert("Your role does not have invitation permission.");return;}
+let user=$("inviteUser").value.trim();
+let role=$("inviteRole").value;
+if(!user){alert("Enter a MyBank username.");return;}
+if(members.some(m=>m.user.toLowerCase()===user.toLowerCase())){alert("This user is already a member.");return;}
+if(invitations.some(i=>i.user.toLowerCase()===user.toLowerCase()&&i.status==="Pending")){alert("An invitation is already pending.");return;}
+invitations.push({user,role,status:"Pending"});
+$("inviteUser").value="";
+renderInvitations();
+alert("Demo invitation created. Backend delivery is not connected.");
+}
+
+function renderInvitations(){
+$("pendingList").innerHTML="";
+$("receivedList").innerHTML="";
+let pending=invitations.filter(i=>i.status==="Pending");
+if(!pending.length)$("pendingList").textContent="No pending invitations.";
+pending.forEach((inv,index)=>{
+let div=document.createElement("div");
+div.className="invite";
+let info=document.createElement("div");
+info.innerHTML="<strong>"+escapeHTML(inv.user)+"</strong><small>Invited as "+escapeHTML(inv.role)+" · Pending</small>";
+let cancel=document.createElement("button");
+cancel.className="danger";cancel.textContent="Cancel";
+cancel.onclick=()=>{
+if(!can("invite")){alert("Permission denied.");return;}
+inv.status="Cancelled";renderInvitations();
+};
+div.append(info,cancel);$("pendingList").append(div);
+});
+let received=invitations.filter(i=>i.user.toLowerCase()==="demo-user"&&i.status==="Pending");
+if(!received.length)$("receivedList").textContent="No invitations for demo-user.";
+received.forEach(inv=>{
+let div=document.createElement("div");div.className="invite";
+let info=document.createElement("div");
+info.innerHTML="<strong>"+escapeHTML(company.name)+"</strong><small>Invitation as "+escapeHTML(inv.role)+"</small>";
+let actions=document.createElement("div");
+["Accept","Reject"].forEach(action=>{
+let b=document.createElement("button");b.className=action==="Accept"?"primary":"danger";b.textContent=action;
+b.onclick=()=>{
+if(action==="Accept"){inv.status="Accepted";members.push({user:inv.user,role:inv.role});}
+else inv.status="Rejected";
+renderCompany();
+};
+actions.append(b);
+});
+div.append(info,actions);$("receivedList").append(div);
+});
+}
+
+function renderMembers(){
+$("memberList").innerHTML="";
+members.forEach(m=>{
+let div=document.createElement("div");div.className="member";
+let info=document.createElement("div");
+info.innerHTML="<strong>"+escapeHTML(m.user)+"</strong><small>"+escapeHTML(m.role)+"</small>";
+let tag=document.createElement("span");tag.className="tag";tag.textContent=m.role;
+div.append(info,tag);$("memberList").append(div);
+});
+}
+
+function depositFunds(){
+if(!can("deposit")){alert("Your role does not have deposit permission.");return;}
+let amount=Number($("depositAmount").value);
+if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid amount.");return;}
+alert("Demo only: personal wallet balance verification and deduction require backend integration.");
+}
+
+function renderPermissions(){
+let role=$("permissionRole").value;
+$("permissionList").innerHTML="";
+Object.keys(permissionNames).forEach(key=>{
+let row=document.createElement("div");row.className="permission";
+let label=document.createElement("label");label.textContent=permissionNames[key];
+let checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.dataset.permission=key;
+checkbox.checked=!!permissions[role][key];
+checkbox.disabled=key==="description"||key==="announcements";
+row.append(label,checkbox);$("permissionList").append(row);
+});
+}
+
+function savePermissions(){
+if(currentRole()!=="Owner"){alert("Only the Owner can change role permissions.");return;}
+let role=$("permissionRole").value;
+document.querySelectorAll("[data-permission]").forEach(input=>{
+permissions[role][input.dataset.permission]=input.checked;
+});
+permissions["Basic Staff"]={
+description:true,announcements:true,viewBalance:false,deposit:false,transactions:false,manageMembers:false,invite:false
+};
+alert("Demo role permissions updated.");
+}
+
+function previewAccess(){
+let role=currentRole();
+let message=role==="Basic Staff"
+?"Basic Staff can only view the company description and announcements."
+:role==="Owner"?"Owner: full company control in this preview."
+:"Access is controlled by the Owner's role permissions.";
+$("previewText").textContent=message;
+if(company){
+$("financeArea").classList.toggle("hidden",!can("viewBalance"));
+if(!can("viewBalance"))$("financePanel").classList.add("hidden");
+}
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+renderPermissions();
+</script>
+</body>
+</html>

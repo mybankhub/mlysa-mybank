@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyBank | My Profile</title>
+<style>
+:root{--navy:#10264B;--gold:#F5C400;--bg:#F2F4F8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243b}
+header{background:var(--navy);color:white;padding:17px 20px;border-bottom:4px solid var(--gold)}
+.head{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;object-fit:contain}
+header h2{margin:0;font-size:19px}
+header small{font-size:10px;letter-spacing:1px;color:#d9e0ed}
+main{max-width:800px;margin:auto;padding:18px}
+.card{background:white;border-radius:13px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #10264b0c}
+h3{color:var(--navy);margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid #d7deea;border-radius:8px;font-size:14px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.light{background:#edf1f7;color:var(--navy)}
+.danger{background:#fff0f0;color:#b42318}
+.muted{color:#718096;font-size:13px;line-height:1.5}
+.profile{text-align:center;padding:15px}
+.avatar{width:85px;height:85px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;margin:0 auto 12px}
+.info{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f5;font-size:14px}
+.info:last-child{border:0}
+.tag{background:#e9f8ef;color:#187044;padding:5px 9px;border-radius:20px;font-size:11px}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:12px;border-radius:7px;font-size:13px}
+.hidden{display:none!important}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px;line-height:1.7}
+@media(max-width:550px){main{padding:12px}.info{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="head">
+  <img class="logo" src="mybank-logo.png" onerror="this.style.display='none'">
+  <div>
+   <h2>MyBank My Profile</h2>
+   <small>MLYSA FINANCIAL PLATFORM</small>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<div class="card profile">
+ <div class="avatar" id="avatar">M</div>
+ <h3 id="profileName">MyBank Member</h3>
+ <span class="tag">ACTIVE ACCOUNT</span>
+ <p class="muted">MyBank Community Member</p>
+</div>
+
+<div class="card">
+ <h3>Personal Information</h3>
+
+ <label>Display Name</label>
+ <input id="name" maxlength="50" placeholder="Enter your display name">
+
+ <label>Username</label>
+ <input id="username" maxlength="30" placeholder="Enter username">
+
+ <label>Email Address</label>
+ <input id="email" type="email" maxlength="100" placeholder="Enter email address">
+
+ <button class="primary" style="width:100%;margin-top:15px" onclick="saveProfile()">Save Changes</button>
+ <p class="muted">Demo preview only. Changes are not saved to your actual MyBank account.</p>
+</div>
+
+<div class="card">
+ <h3>Account Information</h3>
+ <div class="info"><span>Account Name</span><b id="infoName">MyBank Member</b></div>
+ <div class="info"><span>Account ID</span><b>Not connected</b></div>
+ <div class="info"><span>Account Status</span><span class="tag">Active</span></div>
+ <div class="info"><span>Membership</span><b>Standard</b></div>
+ <div class="info"><span>Platform</span><b>MLYSA</b></div>
+</div>
+
+<div class="card">
+ <h3>Security & Privacy</h3>
+
+ <div class="info">
+  <span>Account Security</span>
+  <b>Managed by MyBank</b>
+ </div>
+
+ <div class="info">
+  <span>Login Provider</span>
+  <b>Discord / Connected Login</b>
+ </div>
+
+ <p class="muted">Security settings such as password, active sessions and account recovery will be managed through the secure MyBank authentication system.</p>
+
+ <button class="light" style="width:100%;margin-top:8px" onclick="alert('Session management will be available after backend integration.')">Manage Sessions</button>
+ <button class="danger" style="width:100%;margin-top:10px" onclick="alert('Please use the official logout function when it is connected.')">Logout</button>
+</div>
+
+<div class="card">
+ <h3>Account Preferences</h3>
+ <div class="info">
+  <span>Notifications</span>
+  <b>Coming Soon</b>
+ </div>
+ <div class="info">
+  <span>Language</span>
+  <b>BM / English — Coming Soon</b>
+ </div>
+ <div class="info">
+  <span>Theme</span>
+  <b>MyBank Navy & Gold</b>
+ </div>
+</div>
+
+<div class="notice">
+ <b>Account Safety</b><br>
+ Never share your login credentials, verification codes or private account information with anyone.
+</div>
+
+</main>
+
+<footer>
+ MyBank Community Platform<br>
+ Sertai server Discord rasmi kami untuk berita dan bantuan.<br>
+ <a href="https://discord.gg/9s3qj6xqk4">Join Our Official Discord Server</a><br>
+ MyBank is a community project, not a real financial institution.
+</footer>
+
+<script>
+const fields=["name","username","email"];
+
+function saveProfile(){
+ const name=document.getElementById("name").value.trim();
+ const username=document.getElementById("username").value.trim();
+ const email=document.getElementById("email").value.trim();
+
+ if(!name||!username||!email){
+  alert("Please complete all profile fields.");
+  return;
+ }
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  alert("Please enter a valid email address.");
+  return;
+ }
+
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("infoName").textContent=name;
+ document.getElementById("avatar").textContent=name.charAt(0).toUpperCase();
+
+ alert("Demo profile updated successfully!");
+}
+</script>
+
+</body>
+</html>

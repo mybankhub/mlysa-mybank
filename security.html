@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security | MyBank</title>
+<style>
+:root{
+  --navy:#10264B;
+  --gold:#F5C400;
+  --bg:#F2F4F8;
+  --text:#17243A;
+  --muted:#718096;
+  --line:#E5EAF1;
+  --green:#16845B;
+  --red:#C83B45;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:19px 20px;
+  border-bottom:4px solid var(--gold);
+}
+.header-inner{
+  max-width:1000px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:43px;height:43px;
+  border-radius:12px;
+  background:#fff;
+  object-fit:contain;
+  padding:4px;
+}
+.brand h2{font-size:19px;margin:0}
+.brand p{font-size:10px;letter-spacing:1.4px;margin:4px 0 0;color:#d9e1ee}
+.back{
+  color:white;
+  text-decoration:none;
+  border:1px solid #526481;
+  padding:9px 13px;
+  border-radius:8px;
+  font-size:13px;
+}
+main{max-width:1000px;margin:28px auto;padding:0 16px}
+.heading h1{font-size:26px;margin:0 0 7px;color:var(--navy)}
+.heading p{color:var(--muted);font-size:14px;margin:0 0 22px}
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 3px 12px #10264b08;
+}
+.card h3{margin:0 0 7px;color:var(--navy);font-size:17px}
+.desc{font-size:13px;color:var(--muted);margin:0 0 17px;line-height:1.5}
+.item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:14px 0;
+  border-top:1px solid var(--line);
+}
+.item:first-of-type{border-top:0}
+.item strong{font-size:14px}
+.item small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.btn{
+  border:0;
+  border-radius:8px;
+  padding:10px 14px;
+  font-weight:bold;
+  font-size:12px;
+  cursor:pointer;
+}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.danger{background:#FDEBEC;color:var(--red)}
+.status{font-size:11px;font-weight:bold;color:var(--green)}
+.switch{
+  width:43px;height:24px;
+  position:relative;
+  flex-shrink:0;
+}
+.switch input{display:none}
+.track{
+  position:absolute;inset:0;
+  background:#CBD3DF;
+  border-radius:20px;
+  cursor:pointer;
+}
+.track:before{
+  content:"";
+  position:absolute;
+  width:18px;height:18px;
+  left:3px;top:3px;
+  background:white;border-radius:50%;
+  transition:.2s;
+}
+.switch input:checked + .track{background:var(--green)}
+.switch input:checked + .track:before{transform:translateX(19px)}
+input[type=password]{
+  width:100%;padding:12px;
+  border:1px solid #DCE2EA;
+  border-radius:8px;
+  margin:7px 0 13px;
+  outline:none;
+}
+label.field{font-size:12px;font-weight:bold;color:#46546A}
+.activity{
+  display:flex;gap:12px;
+  padding:13px 0;
+  border-top:1px solid var(--line);
+}
+.dot{
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--green);
+  margin-top:4px;flex-shrink:0;
+}
+.activity strong{font-size:13px}
+.activity small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.notice{
+  background:#FFF8D9;
+  border:1px solid #F1DF8D;
+  padding:13px;
+  border-radius:9px;
+  color:#725B00;
+  font-size:12px;
+  line-height:1.5;
+  margin-bottom:16px;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:25px 15px 35px;
+  line-height:1.7;
+}
+footer a{color:var(--navy);font-weight:bold}
+@media(max-width:600px){
+  main{margin-top:22px}
+  .card{padding:16px}
+  .item{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img class="logo" src="mybank-logo.png" alt="MyBank"
+      onerror="this.style.display='none'">
+      <div>
+        <h2>MyBank</h2>
+        <p>MLYSA FINANCIAL PLATFORM</p>
+      </div>
+    </div>
+    <a class="back" href="settings.html">← Settings</a>
+  </div>
+</header>
+
+<main>
+  <div class="heading">
+    <h1>Security Centre</h1>
+    <p>Manage your account protection and security preferences.</p>
+  </div>
+
+  <div class="notice">
+    <strong>Security reminder</strong><br>
+    Never share your password or verification codes with anyone.
+    MyBank staff will never ask for your password.
+  </div>
+
+  <section class="card">
+    <h3>Account Protection</h3>
+    <p class="desc">Manage additional protection for your MyBank account.</p>
+
+    <div class="item">
+      <div>
+        <strong>Two-Factor Authentication</strong>
+        <small>Add another verification step when signing in.</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="twoFactor">
+        <span class="track"></span>
+      </label>
+    </div>
+
+    <div class="item">
+      <div>
+        <strong>Login Notifications</strong>
+        <small>Receive alerts about new sign-in activity.</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="loginAlerts" checked>
+        <span class="track"></span>
+      </label>
+    </div>
+
+    <div class="item">
+      <div>
+        <strong>Account Status</strong>
+        <small>Security settings preview.</small>
+      </div>
+      <span class="status">● Protected</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Change Password</h3>
+    <p class="desc">Update your account password regularly.</p>
+
+    <form id="passwordForm">
+      <label class="field">Current Password</label>
+      <input type="password" id="currentPassword" required>
+
+      <label class="field">New Password</label>
+      <input type="password" id="newPassword" minlength="8" required>
+
+      <label class="field">Confirm New Password</label>
+      <input type="password" id="confirmPassword" minlength="8" required>
+
+      <button class="btn primary" type="submit">Update Password</button>
+    </form>
+    <p class="desc" style="margin:13px 0 0">
+      Demo only: password changes are not saved or sent to a server.
+    </p>
+  </section>
+
+  <section class="card">
+    <h3>Active Sessions</h3>
+    <p class="desc">Review devices that may be signed in to your account.</p>
+
+    <div class="item">
+      <div>
+        <strong>This Device</strong>
+        <small>Current browser session</small>
+      </div>
+      <span class="status">● Current</span>
+    </div>
+
+    <div class="item">
+      <div>
+        <strong>Other Devices</strong>
+        <small>Session information will appear after backend integration.</small>
+      </div>
+      <span style="font-size:12px;color:var(--muted)">Not available</span>
+    </div>
+
+    <button class="btn danger" onclick="endSessions()">
+      Sign Out All Other Devices
+    </button>
+  </section>
+
+  <section class="card">
+    <h3>Security Activity</h3>
+    <p class="desc">Recent security-related activity.</p>
+
+    <div class="activity">
+      <span class="dot"></span>
+      <div>
+        <strong>Security Centre Viewed</strong>
+        <small>Current session · Just now</small>
+      </div>
+    </div>
+
+    <div class="activity">
+      <span class="dot"></span>
+      <div>
+        <strong>Security Settings Available</strong>
+        <small>Account protection settings</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Need Help?</h3>
+    <p class="desc">If you notice unfamiliar account activity, contact the MyBank support team.</p>
+    <a href="support.html">
+      <button class="btn gold">Contact Support</button>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <strong>MyBank</strong><br>
+  Sertai server Discord rasmi kami untuk berita dan bantuan.<br>
+  <a href="https://discord.gg/9s3qj6xqk4" target="_blank">Join our Discord Server</a>
+  <br><br>
+  MyBank is a community project, not a real financial institution.
+  Virtual balances and transactions are for community use only.
+</footer>
+
+<script>
+const twoFactor = document.getElementById("twoFactor");
+const loginAlerts = document.getElementById("loginAlerts");
+
+twoFactor.checked = localStorage.getItem("mb_2fa") === "true";
+loginAlerts.checked = localStorage.getItem("mb_login_alerts") !== "false";
+
+twoFactor.addEventListener("change", () => {
+  localStorage.setItem("mb_2fa", twoFactor.checked);
+  alert("Demo preference updated.");
+});
+
+loginAlerts.addEventListener("change", () => {
+  localStorage.setItem("mb_login_alerts", loginAlerts.checked);
+  alert("Demo preference updated.");
+});
+
+document.getElementById("passwordForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const current = document.getElementById("currentPassword").value;
+  const next = document.getElementById("newPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (!current) {
+    alert("Enter your current password.");
+    return;
+  }
+
+  if (next.length < 8) {
+    alert("New password must be at least 8 characters.");
+    return;
+  }
+
+  if (next !== confirm) {
+    alert("New passwords do not match.");
+    return;
+  }
+
+  alert("Password change preview only. Backend integration is required.");
+  e.target.reset();
+});
+
+function endSessions(){
+  alert("Session management will be available after secure backend integration.");
+}
+</script>
+
+</body>
+</html>

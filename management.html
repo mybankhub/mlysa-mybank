@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyBank | Restricted Management</title>
+<style>
+:root{
+--bg:#090D18;
+--panel:#171C2B;
+--panel2:#20283A;
+--red:#C8102E;
+--red2:#FF3548;
+--gold:#F5C400;
+--text:#F1F3F8;
+--muted:#9BA6B9;
+--line:#30394C;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#0D1220;border-bottom:3px solid var(--red);padding:16px}
+.top{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;object-fit:contain;background:white;border-radius:9px;padding:3px}
+.brand h2{margin:0;font-size:19px}
+.brand small{font-size:10px;color:var(--muted);letter-spacing:1px}
+.back{color:white;text-decoration:none;border:1px solid var(--line);padding:9px 12px;border-radius:8px;font-size:12px}
+main{max-width:1150px;margin:25px auto;padding:0 15px}
+h1{font-size:25px;margin-bottom:5px}
+h3{font-size:15px;color:white;margin:0 0 13px}
+.sub{color:var(--muted);font-size:13px}
+.restricted{display:inline-flex;align-items:center;gap:7px;background:#35121D;color:#FF6575;border:1px solid #782336;border-radius:6px;padding:7px 10px;font-size:10px;font-weight:bold;letter-spacing:1px}
+.notice{background:#29131C;border:1px solid #702335;color:#FF8793;padding:13px;border-radius:9px;font-size:12px;line-height:1.6;margin:17px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:23px;color:var(--gold);margin-top:8px}
+.card{margin-top:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+button{border:1px solid transparent;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:bold;cursor:pointer}
+.primary{background:var(--red);color:white}
+.gold{background:var(--gold);color:#171C2B}
+.soft{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.danger{background:#401722;color:#FF8793;border-color:#702335}
+button:hover{filter:brightness(1.15)}
+.panel{display:none}
+.panel.active{display:block}
+input,select,textarea{width:100%;padding:11px;background:#0D1321;border:1px solid var(--line);border-radius:8px;margin:6px 0 13px;color:white;font:inherit;font-size:13px}
+textarea{min-height:90px;resize:vertical}
+label{font-size:12px;font-weight:bold;color:#BBC5D5}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--muted);font-size:11px}
+.row{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.tag{background:#35121D;color:#FF8793;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}
+.fab{
+position:fixed;right:23px;bottom:24px;
+width:60px;height:60px;border-radius:50%;
+background:var(--red);color:white;
+border:2px solid #FF6475;
+box-shadow:0 5px 25px #c8102e66;
+font-size:24px;z-index:20;
+display:flex;align-items:center;justify-content:center;
+}
+.fab-menu{
+position:fixed;right:23px;bottom:96px;
+width:225px;background:var(--panel);
+border:1px solid #702335;border-radius:13px;
+padding:12px;z-index:19;box-shadow:0 8px 30px #0009;
+display:none;
+}
+.fab-menu.open{display:block}
+.fab-menu h3{color:#FF6475;font-size:12px;letter-spacing:1px}
+.fab-menu button{width:100%;text-align:left;margin:4px 0}
+footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:11px;line-height:1.7}
+footer a{color:var(--gold)}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.fab{right:17px;bottom:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="brand">
+<img src="mybank-logo.png" class="logo" alt="MyBank" onerror="this.style.display='none'">
+<div><h2>MyBank</h2><small>RESTRICTED MANAGEMENT CENTRE</small></div>
+</div>
+<a href="dashboard-new.html" class="back">← Dashboard</a>
+</div>
+</header>
+
+<main>
+<div class="restricted">● RESTRICTED ACCESS</div>
+<h1>Management Control</h1>
+<p class="sub">Administrative operations and security monitoring.</p>
+
+<div class="notice">
+<strong>SECURITY NOTICE</strong><br>
+This is a management interface preview. Real staff authentication, account permissions and administrative actions must be verified by the backend.
+</div>
+
+<div class="grid">
+<div class="stat"><small>Total Accounts</small><strong>—</strong></div>
+<div class="stat"><small>Management Users</small><strong id="staffCount">0</strong></div>
+<div class="stat"><small>Companies</small><strong>—</strong></div>
+<div class="stat"><small>Audit Events</small><strong id="auditCount">0</strong></div>
+</div>
+
+<div class="tabs">
+<button class="primary" onclick="show('overview')">Overview</button>
+<button class="soft" onclick="show('accounts')">Accounts</button>
+<button class="soft" onclick="show('staff')">Staff & Admin</button>
+<button class="soft" onclick="show('companies')">Companies</button>
+<button class="soft" onclick="show('audit')">Audit Logs</button>
+<button class="soft" onclick="show('news')">Announcements</button>
+</div>
+
+<section class="card panel active" id="overview">
+<h3>System Overview</h3>
+<div class="row">Platform Status <small>Backend connection pending.</small></div>
+<div class="row">Security Monitoring <small>Audit monitoring will be connected to the database.</small></div>
+<div class="row">Management Access <small>Role-based access control required.</small></div>
+<div class="row">Company Operations <small>Company records are not connected yet.</small></div>
+</section>
+
+<section class="card panel" id="accounts">
+<h3>Account Management</h3>
+<input placeholder="Search account ID or username..." oninput="searchAccounts()">
+<div class="table-wrap">
+<table>
+<thead><tr><th>Account</th><th>Account ID</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="accountTable"><tr><td colspan="4">Database not connected.</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section class="card panel" id="staff">
+<h3>Staff & Admin Management</h3>
+<form id="staffForm">
+<label>Management User ID</label>
+<input id="staffId" required placeholder="Enter account ID">
+<label>Assigned Role</label>
+<select id="staffRole"><option>Staff</option><option>Admin</option></select>
+<button class="primary">Add Management User</button>
+</form>
+<div id="staffList" class="empty">No management users loaded.</div>
+</section>
+
+<section class="card panel" id="companies">
+<h3>Company Monitoring</h3>
+<p class="empty">Company database connection pending.</p>
+</section>
+
+<section class="card panel" id="audit">
+<h3>Security & Audit Logs</h3>
+<div id="auditList" class="empty">No audit records.</div>
+</section>
+
+<section class="card panel" id="news">
+<h3>Management Announcements</h3>
+<form id="newsForm">
+<label>Announcement Title</label>
+<input id="newsTitle" required maxlength="100">
+<label>Category</label>
+<select id="newsCategory">
+<option>General</option><option>Important</option><option>Maintenance</option><option>Updates</option>
+</select>
+<label>Message</label>
+<textarea id="newsMessage" required maxlength="1000"></textarea>
+<label>Notification Audience</label>
+<select id="newsAudience">
+<option value="none">No ping</option>
+<option value="everyone">@everyone</option>
+<option value="here">@here</option>
+<option value="management">@Management</option>
+<option value="staff">@Staff</option>
+</select>
+<button class="primary">Publish Preview</button>
+</form>
+<div id="newsList"></div>
+</section>
+</main>
+
+<button class="fab" onclick="toggleFab()" aria-label="Security actions">⌘</button>
+
+<div class="fab-menu" id="fabMenu">
+<h3>SECURITY ACTIONS</h3>
+<button class="soft" onclick="show('audit');toggleFab()">◈ Audit Logs</button>
+<button class="soft" onclick="show('staff');toggleFab()">♙ Staff Directory</button>
+<button class="soft" onclick="reportIssue()">⚑ Report an Issue</button>
+<button class="soft" onclick="contactSupport()">✉ Support Centre</button>
+<button class="danger" onclick="toggleFab()">Close Menu</button>
+</div>
+
+<footer>
+<strong>MYBANK MANAGEMENT</strong><br>
+<a href="https://discord.gg/9s3qj6xqk4" target="_blank">Official Discord Support</a><br><br>
+MyBank is a community project, not a real financial institution.
+Virtual balances and transactions are for community use only.
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let staff=[];
+let audit=[];
+let announcements=[];
+
+function show(id){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+$(id).classList.add("active");
+}
+
+function toggleFab(){
+$("fabMenu").classList.toggle("open");
+}
+
+function addAudit(action){
+audit.unshift({action,date:new Date().toLocaleString()});
+renderAudit();
+$("auditCount").textContent=audit.length;
+}
+
+function renderAudit(){
+$("auditList").innerHTML="";
+if(!audit.length){$("auditList").textContent="No audit events recorded.";return;}
+audit.forEach(a=>{
+let div=document.createElement("div");div.className="row";
+let title=document.createElement("strong");title.textContent=a.action;
+let date=document.createElement("small");date.textContent=a.date;
+div.append(title,date);$("auditList").append(div);
+});
+}
+
+$("staffForm").addEventListener("submit",e=>{
+e.preventDefault();
+let id=$("staffId").value.trim();
+let role=$("staffRole").value;
+if(staff.some(s=>s.id.toLowerCase()===id.toLowerCase())){
+alert("User already exists in this preview.");return;
+}
+staff.push({id,role});
+renderStaff();
+addAudit("Management user added in preview: "+id);
+$("staffId").value="";
+});
+
+function renderStaff(){
+$("staffList").innerHTML="";
+staff.forEach((s,i)=>{
+let div=document.createElement("div");div.className="row";
+let title=document.createElement("strong");title.textContent=s.id+" ";
+let tag=document.createElement("span");tag.className="tag";tag.textContent=s.role;
+let remove=document.createElement("button");remove.className="danger";remove.textContent="Remove";
+remove.onclick=()=>{
+staff.splice(i,1);renderStaff();
+addAudit("Management user removed in preview: "+s.id);
+};
+div.append(title,tag,document.createElement("br"),remove);
+$("staffList").append(div);
+});
+$("staffCount").textContent=staff.length;
+if(!staff.length)$("staffList").textContent="No management users added.";
+}
+
+function searchAccounts(){
+$("accountTable").innerHTML="<tr><td colspan='4'>Database connection pending.</td></tr>";
+}
+
+$("newsForm").addEventListener("submit",e=>{
+e.preventDefault();
+let item={
+title:$("newsTitle").value.trim(),
+category:$("newsCategory").value,
+message:$("newsMessage").value.trim(),
+audience:$("newsAudience").value,
+date:new Date().toLocaleString()
+};
+announcements.unshift(item);
+renderNews();
+addAudit("Announcement preview published: "+item.title);
+e.target.reset();
+});
+
+function renderNews(){
+$("newsList").innerHTML="";
+announcements.forEach(a=>{
+let div=document.createElement("div");div.className="row";
+let title=document.createElement("strong");title.textContent=a.title;
+let category=document.createElement("small");category.textContent=a.category+" · "+a.date;
+let message=document.createElement("p");message.textContent=a.message;
+let audience=document.createElement("small");
+audience.textContent="Audience: "+(a.audience==="none"?"No ping":"@"+a.audience);
+div.append(title,category,message,audience);
+$("newsList").append(div);
+});
+}
+
+function reportIssue(){
+toggleFab();
+location.href="support.html";
+}
+function contactSupport(){
+toggleFab();
+location.href="support.html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyBank | Support Centre</title>
+<style>
+:root{--navy:#10264B;--gold:#F5C400;--bg:#F2F4F8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243b}
+header{background:var(--navy);color:white;padding:17px 20px;border-bottom:4px solid var(--gold)}
+.head{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;object-fit:contain}
+header h2{margin:0;font-size:19px}
+header small{font-size:10px;letter-spacing:1px;color:#d9e0ed}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:white;border-radius:13px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #10264b0c}
+h3{color:var(--navy);margin:0 0 13px}
+p{line-height:1.5}
+.muted{color:#718096;font-size:13px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d7deea;border-radius:8px;font-size:14px;background:white}
+textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.light{background:#edf1f7;color:var(--navy)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.option{border:1px solid #e1e6ef;border-radius:10px;padding:14px;cursor:pointer}
+.option:active{border-color:var(--gold)}
+.option strong{color:var(--navy)}
+.ticket{border-bottom:1px solid #edf0f5;padding:14px 0}
+.ticket:last-child{border:0}
+.status{font-size:11px;padding:5px 9px;border-radius:20px;background:#fff4cc;color:#755900}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:12px;border-radius:7px;font-size:13px}
+.hidden{display:none!important}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px;line-height:1.7}
+@media(max-width:550px){.grid{grid-template-columns:1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="head">
+  <img class="logo" src="mybank-logo.png" onerror="this.style.display='none'">
+  <div>
+   <h2>MyBank Support Centre</h2>
+   <small>MLYSA FINANCIAL PLATFORM</small>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<div class="card">
+ <h3>How can we help you?</h3>
+ <p class="muted">Pusat bantuan rasmi MyBank. Pilih kategori atau hantar tiket kepada pasukan sokongan kami.</p>
+ <div class="grid">
+  <div class="option" onclick="chooseCategory('Account & Login')">
+   <strong>Account & Login</strong>
+   <p class="muted">Login, akaun dan akses.</p>
+  </div>
+  <div class="option" onclick="chooseCategory('Transfer')">
+   <strong>Transfer</strong>
+   <p class="muted">Masalah pemindahan virtual.</p>
+  </div>
+  <div class="option" onclick="chooseCategory('Wallet & Balance')">
+   <strong>Wallet & Balance</strong>
+   <p class="muted">Baki dan rekod wallet.</p>
+  </div>
+  <div class="option" onclick="chooseCategory('Company')">
+   <strong>Company</strong>
+   <p class="muted">Company dan staff permissions.</p>
+  </div>
+  <div class="option" onclick="chooseCategory('SOS Money')">
+   <strong>SOS Money</strong>
+   <p class="muted">Bantuan komuniti.</p>
+  </div>
+  <div class="option" onclick="chooseCategory('Other')">
+   <strong>Other Issues</strong>
+   <p class="muted">Pertanyaan lain.</p>
+  </div>
+ </div>
+</div>
+
+<div class="card" id="ticketForm">
+ <h3>Submit a Support Ticket</h3>
+ <p class="muted">Huraikan masalah anda dengan jelas. Jangan masukkan kata laluan atau maklumat rahsia.</p>
+
+ <label>Category / Kategori</label>
+ <select id="category">
+  <option value="">Select a category</option>
+  <option>Account & Login</option>
+  <option>Transfer</option>
+  <option>Wallet & Balance</option>
+  <option>Company</option>
+  <option>SOS Money</option>
+  <option>Technical Issue</option>
+  <option>Other</option>
+ </select>
+
+ <label>Subject / Tajuk</label>
+ <input id="subject" maxlength="100" placeholder="Briefly describe your issue">
+
+ <label>Description / Penerangan</label>
+ <textarea id="description" maxlength="2000" placeholder="Explain your issue here..."></textarea>
+
+ <label>Priority / Keutamaan</label>
+ <select id="priority">
+  <option>Normal</option>
+  <option>High</option>
+  <option>Urgent</option>
+ </select>
+
+ <button class="primary" style="width:100%;margin-top:15px" onclick="submitTicket()">Submit Ticket</button>
+ <p class="muted">Demo preview: tiket belum dihantar ke server sebenar.</p>
+</div>
+
+<div class="card">
+ <div class="row">
+  <h3>My Support Tickets</h3>
+  <span class="status">DEMO</span>
+ </div>
+ <div id="ticketList">
+  <p class="muted">You have no support tickets yet.</p>
+ </div>
+</div>
+
+<div class="card">
+ <h3>Need more help?</h3>
+ <p class="muted">Untuk berita, maklumat dan bantuan komuniti, sertai Discord rasmi MyBank.</p>
+ <a href="https://discord.gg/9s3qj6xqk4" target="_blank">
+  <button class="gold">Join Official Discord</button>
+ </a>
+</div>
+
+<div class="notice">
+ <b>Security Notice</b><br>
+ MyBank staff tidak akan meminta kata laluan atau kod keselamatan anda melalui tiket sokongan.
+</div>
+
+</main>
+
+<footer>
+ MyBank Community Platform<br>
+ Sertai server Discord rasmi kami untuk berita dan bantuan.<br>
+ <a href="https://discord.gg/9s3qj6xqk4">Join Our Official Discord Server</a><br>
+ MyBank is a community project, not a real financial institution.
+</footer>
+
+<script>
+let tickets=[];
+
+function chooseCategory(category){
+ document.getElementById("category").value=category;
+ document.getElementById("ticketForm").scrollIntoView({behavior:"smooth"});
+}
+
+function submitTicket(){
+ const category=document.getElementById("category").value;
+ const subject=document.getElementById("subject").value.trim();
+ const description=document.getElementById("description").value.trim();
+ const priority=document.getElementById("priority").value;
+
+ if(!category)return alert("Please select a category.");
+ if(!subject)return alert("Please enter a subject.");
+ if(!description)return alert("Please describe your issue.");
+
+ const ticket={
+  id:"MB-"+Date.now().toString().slice(-7),
+  category,
+  subject,
+  description,
+  priority,
+  status:"Pending",
+  date:new Date().toLocaleString()
+ };
+
+ tickets.unshift(ticket);
+ renderTickets();
+
+ document.getElementById("subject").value="";
+ document.getElementById("description").value="";
+ document.getElementById("category").value="";
+ document.getElementById("priority").value="Normal";
+
+ alert("Demo ticket created successfully!");
+}
+
+function renderTickets(){
+ const list=document.getElementById("ticketList");
+ list.replaceChildren();
+
+ if(!tickets.length){
+  const p=document.createElement("p");
+  p.className="muted";
+  p.textContent="You have no support tickets yet.";
+  list.append(p);
+  return;
+ }
+
+ tickets.forEach(ticket=>{
+  const div=document.createElement("div");
+  div.className="ticket";
+
+  const row=document.createElement("div");
+  row.className="row";
+
+  const title=document.createElement("strong");
+  title.textContent=ticket.subject;
+
+  const status=document.createElement("span");
+  status.className="status";
+  status.textContent=ticket.status;
+
+  row.append(title,status);
+
+  const details=document.createElement("p");
+  details.className="muted";
+  details.textContent=ticket.id+" • "+ticket.category+" • "+ticket.priority;
+
+  const date=document.createElement("small");
+  date.className="muted";
+  date.textContent=ticket.date;
+
+  const description=document.createElement("p");
+  description.textContent=ticket.description;
+
+  div.append(row,details,date,description);
+  list.append(div);
+ });
+}
+</script>
+
+</body>
+</html>

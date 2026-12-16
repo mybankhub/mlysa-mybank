@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | Secure Login</title>
+
+<style>
+:root {
+  --navy:#10264B;
+  --yellow:#F5C400;
+  --muted:#718096;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  min-height:100vh;
+  background:#F2F4F7;
+  color:var(--navy);
+  font-family:Arial,sans-serif;
+}
+
+header {
+  min-height:76px;
+  background:var(--navy);
+  border-bottom:4px solid var(--yellow);
+  display:flex;
+  align-items:center;
+  padding:12px 7%;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon {
+  width:45px;
+  height:45px;
+  border-radius:11px;
+  background:var(--yellow);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:4px;
+}
+
+.brand-icon img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.brand-name {
+  color:white;
+  font-size:22px;
+  font-weight:800;
+}
+
+.brand-sub {
+  color:#D3DCEC;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:3px;
+}
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:42px 18px;
+}
+
+.login-card {
+  max-width:460px;
+  margin:0 auto;
+  padding:36px 30px;
+  background:white;
+  border:1px solid #E5E8EF;
+  border-radius:19px;
+  box-shadow:0 15px 45px rgba(16,38,75,.09);
+  position:relative;
+  overflow:hidden;
+}
+
+.login-card:before {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  right:-130px;
+  top:-130px;
+  background:var(--yellow);
+  opacity:.12;
+  border-radius:50%;
+}
+
+.tag {
+  display:inline-block;
+  background:#FFF6C9;
+  color:#806500;
+  padding:7px 11px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+h1 {
+  margin-top:20px;
+  font-size:29px;
+  letter-spacing:-.7px;
+}
+
+.description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-top:10px;
+}
+
+.section-title {
+  font-size:12px;
+  font-weight:bold;
+  margin:29px 0 13px;
+}
+
+.login-btn {
+  width:100%;
+  min-height:55px;
+  border-radius:9px;
+  border:1px solid #DCE1E9;
+  background:white;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:12px;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+.login-btn.primary {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+
+.login-btn:hover {
+  border-color:var(--yellow);
+  background:#FFFCED;
+  color:var(--navy);
+}
+
+.login-btn.primary:hover {
+  background:#1B3969;
+  color:white;
+}
+
+.login-icon {
+  font-size:19px;
+  font-weight:900;
+}
+
+.notice {
+  margin-top:22px;
+  padding:13px;
+  background:#F4F6F9;
+  border-radius:8px;
+  color:#637087;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.info-grid {
+  max-width:850px;
+  margin:28px auto 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.info-card {
+  background:white;
+  border:1px solid #E5E8EF;
+  border-radius:13px;
+  padding:22px;
+  box-shadow:0 5px 20px rgba(16,38,75,.04);
+}
+
+.info-card h2 {
+  font-size:14px;
+  margin-bottom:13px;
+}
+
+.info-card p,
+.info-card li {
+  font-size:12px;
+  color:#667085;
+  line-height:1.8;
+}
+
+.info-card ol {
+  padding-left:18px;
+}
+
+.warning {
+  border-left:4px solid #E0A900;
+  background:#FFF9E5;
+}
+
+.community {
+  grid-column:1/-1;
+  background:var(--navy);
+  color:white;
+  border-radius:13px;
+  padding:24px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.community h2 {
+  color:white;
+  margin-bottom:8px;
+}
+
+.community p {
+  color:#D3DCEC;
+  margin-bottom:17px;
+}
+
+.discord-btn {
+  display:inline-block;
+  padding:12px 22px;
+  background:var(--yellow);
+  color:var(--navy);
+  border-radius:8px;
+  font-weight:bold;
+  font-size:12px;
+  text-decoration:none;
+}
+
+footer {
+  text-align:center;
+  padding:25px 15px;
+  color:#8993A4;
+  font-size:10px;
+  line-height:1.8;
+}
+
+@media(max-width:600px) {
+  main {padding:25px 14px;}
+  .login-card {padding:30px 22px;}
+  .info-grid {grid-template-columns:1fr;}
+  .community {grid-column:auto;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">
+      <img src="https://cdn.discordapp.com/attachments/1577897482476593213/1580060694332706887/1796043828907.png?ex=6b1a19b1&is=6b18c831&hm=e48583ff883d0b0036e6883cbf6e99708a9b3d7a2f9721ddc01235b18bb6732e&"
+           alt="MyBank Logo">
+    </div>
+    <div>
+      <div class="brand-name">MyBank</div>
+      <div class="brand-sub">MLYSA FINANCIAL PLATFORM</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="login-card">
+    <span class="tag">SECURE ACCESS PORTAL</span>
+
+    <h1>Welcome to MyBank.</h1>
+
+    <p class="description">
+      Access your MyBank community account through
+      your registered platform identity.
+    </p>
+
+    <div class="section-title">
+      SELECT YOUR LOGIN PLATFORM
+    </div>
+
+    <button class="login-btn primary"
+            onclick="login('discord')">
+      <span class="login-icon">◈</span>
+      Continue with Discord
+    </button>
+
+    <button class="login-btn"
+            onclick="login('roblox')">
+      <span class="login-icon">▧</span>
+      Continue with Roblox
+    </button>
+
+    <div class="notice">
+      <strong>Secure Authentication</strong><br>
+      You will be redirected to your selected platform
+      to complete authentication.
+    </div>
+  </section>
+
+  <section class="info-grid">
+
+    <div class="info-card">
+      <h2>How to Login</h2>
+      <ol>
+        <li>Select Discord or Roblox.</li>
+        <li>Continue to the official platform authentication page.</li>
+        <li>Approve the login request.</li>
+        <li>Return to your MyBank account.</li>
+      </ol>
+    </div>
+
+    <div class="info-card warning">
+      <h2>Security Warning</h2>
+      <p>
+        Never share your password, verification codes
+        or account credentials with anyone.
+        Only authenticate through the official
+        Discord or Roblox login page.
+      </p>
+    </div>
+
+    <div class="community">
+      <h2>Join Our Community</h2>
+      <p>
+        Have questions or need assistance?
+        Join the official MLYSA Discord community.
+      </p>
+      <a class="discord-btn"
+         href="https://discord.gg/9s3qj6xqk4"
+         target="_blank"
+         rel="noopener noreferrer">
+        JOIN OUR DISCORD SERVER
+      </a>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  MYBANK © 2026 · MLYSA COMMUNITY PLATFORM<br>
+  Community-based virtual financial simulation.
+</footer>
+
+<script>
+function login(platform) {
+  alert(
+    platform.toUpperCase() +
+    " authentication is not connected yet."
+  );
+}
+</script>
+
+</body>
+</html>

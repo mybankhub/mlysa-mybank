@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | Money Saving</title>
+<style>
+:root{--navy:#10264B;--navy2:#183967;--gold:#F5C400;--bg:#F2F4F8;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243A}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:21px;font-weight:900;color:var(--gold)}
+.sub{font-size:10px;color:#ddd;letter-spacing:1px;margin-top:4px}
+.back{color:var(--gold);border:1px solid var(--gold);padding:10px;border-radius:8px;text-decoration:none;font-size:12px}
+main{max-width:760px;margin:27px auto;padding:0 15px 35px}
+h1{color:var(--navy);font-size:25px;margin-bottom:5px}
+.muted{font-size:13px;color:var(--muted)}
+.card{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:20px;margin:17px 0;box-shadow:0 5px 18px #10264b0b}
+.hero{background:linear-gradient(135deg,#10264B,#183967);color:white;border:1px solid #c9a900;border-radius:16px;padding:23px}
+.hero small{color:#dce4f0;letter-spacing:1px;font-size:11px}
+.balance{font-size:34px;font-weight:900;color:var(--gold);margin:14px 0}
+.hero-bottom{display:flex;justify-content:space-between;font-size:11px;color:#dce4f0;gap:10px}
+.title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#f3f5f9;padding:15px;border-radius:10px}
+.stat small{font-size:11px;color:var(--muted)}
+.stat strong{display:block;color:var(--navy);font-size:18px;margin-top:8px}
+.field{margin:14px 0}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid #dce2ea;border-radius:8px;font-size:14px;background:#fbfcfe}
+.btn{width:100%;padding:14px;border:0;border-radius:8px;background:var(--navy);color:white;font-weight:bold;margin-top:10px;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:13px;border-radius:7px;color:#685514;font-size:12px;line-height:1.6;margin-top:15px}
+.activity{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #e8edf3;font-size:12px}
+.activity:last-child{border:0}
+.activity small{display:block;color:var(--muted);margin-top:5px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.action{background:#f7f8fa;border:1px solid #e4e9f0;border-left:4px solid var(--gold);border-radius:9px;padding:15px;text-align:left;cursor:pointer;color:var(--navy);font-weight:bold}
+.action small{display:block;color:var(--muted);font-weight:normal;margin-top:5px}
+.hidden{display:none}
+.result{padding:13px;background:#edf7f0;color:#17633b;border-radius:8px;font-size:12px;margin-top:12px;line-height:1.6}
+footer{background:var(--navy);border-top:3px solid var(--gold);color:white;text-align:center;padding:20px;font-size:11px;line-height:1.8}
+@media(max-width:430px){.balance{font-size:29px}.card{padding:16px}}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="brand">MyBank</div>
+<div class="sub">MLYSA FINANCIAL PLATFORM</div>
+</div>
+<a class="back" href="dashboard-new.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>Money Saving</h1>
+<p class="muted">Savings Management · Pengurusan Simpanan</p>
+
+<section class="hero">
+<small>TOTAL SAVINGS / JUMLAH SIMPANAN</small>
+<div class="balance" id="balance">RM 0.00</div>
+<div class="hero-bottom">
+<span>MYBANK SAVINGS</span>
+<span>DEMO ACCOUNT</span>
+</div>
+</section>
+
+<section class="card">
+<div class="title">Savings Overview / Ringkasan Simpanan</div>
+<div class="stats">
+<div class="stat">
+<small>Total Deposits</small>
+<strong id="deposits">RM 0.00</strong>
+</div>
+<div class="stat">
+<small>Total Withdrawals</small>
+<strong id="withdrawals">RM 0.00</strong>
+</div>
+</div>
+</section>
+
+<section class="card">
+<div class="title">Savings Actions / Tindakan Simpanan</div>
+<div class="actions">
+<button class="action" onclick="showPanel('depositPanel')">＋ Add Savings<small>Tambah simpanan</small></button>
+<button class="action" onclick="showPanel('withdrawPanel')">− Withdraw<small>Pengeluaran simpanan</small></button>
+</div>
+</section>
+
+<section class="card hidden" id="depositPanel">
+<div class="title">Add Savings / Tambah Simpanan</div>
+<div class="field">
+<label>Amount / Jumlah (RM)</label>
+<input type="number" id="depositAmount" min="0.01" max="100000" step="0.01" placeholder="Enter amount">
+</div>
+<button class="btn gold" onclick="deposit()">CONFIRM DEMO DEPOSIT</button>
+<button class="btn" onclick="closePanels()">CANCEL</button>
+<div id="depositResult"></div>
+</section>
+
+<section class="card hidden" id="withdrawPanel">
+<div class="title">Withdraw Savings / Keluarkan Simpanan</div>
+<div class="field">
+<label>Amount / Jumlah (RM)</label>
+<input type="number" id="withdrawAmount" min="0.01" step="0.01" placeholder="Enter amount">
+</div>
+<button class="btn gold" onclick="withdraw()">CONFIRM DEMO WITHDRAWAL</button>
+<button class="btn" onclick="closePanels()">CANCEL</button>
+<div id="withdrawResult"></div>
+</section>
+
+<section class="card">
+<div class="title">Savings Activity / Aktiviti Simpanan</div>
+<div id="history" class="muted">No demo activity yet. / Tiada aktiviti demo.</div>
+</section>
+
+<section class="card">
+<div class="title">Savings Information / Maklumat Simpanan</div>
+<div class="activity"><span>Account Type</span><strong>Community Savings</strong></div>
+<div class="activity"><span>Currency</span><strong>MYR (RM)</strong></div>
+<div class="activity"><span>Interest / Faedah</span><strong>Not applicable</strong></div>
+<div class="activity"><span>Status</span><strong style="color:#16834b">ACTIVE (DEMO)</strong></div>
+</section>
+
+<div class="notice">
+<strong>IMPORTANT / PENTING</strong><br>
+This is a demonstration savings interface. Deposits and withdrawals only change the temporary demo balance on this page. No real funds are transferred or stored.
+<br><br>
+Ini ialah paparan simpanan demonstrasi. Deposit dan pengeluaran hanya mengubah baki demo sementara pada halaman ini. Tiada wang sebenar dipindahkan atau disimpan.
+</div>
+</main>
+
+<footer>
+<strong style="color:#F5C400">MYBANK</strong><br>
+MLYSA FINANCIAL PLATFORM<br>
+Community project · Projek komuniti<br>
+© 2026 MyBank. All Rights Reserved.
+</footer>
+
+<script>
+let savings=0;
+let totalDeposits=0;
+let totalWithdrawals=0;
+let history=[];
+
+function money(value){
+ return "RM "+value.toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function update(){
+ document.getElementById("balance").textContent=money(savings);
+ document.getElementById("deposits").textContent=money(totalDeposits);
+ document.getElementById("withdrawals").textContent=money(totalWithdrawals);
+ renderHistory();
+}
+
+function showPanel(id){
+ closePanels();
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function closePanels(){
+ document.getElementById("depositPanel").classList.add("hidden");
+ document.getElementById("withdrawPanel").classList.add("hidden");
+}
+
+function validAmount(value){
+ return Number.isFinite(value)&&value>0&&value<=100000;
+}
+
+function deposit(){
+ const amount=Number(document.getElementById("depositAmount").value);
+ if(!validAmount(amount)){
+  alert("Please enter a valid amount up to RM100,000.");
+  return;
+ }
+ savings+=amount;
+ totalDeposits+=amount;
+ history.unshift({type:"Demo Deposit",amount,date:new Date().toLocaleString("en-MY")});
+ document.getElementById("depositResult").className="result";
+ document.getElementById("depositResult").textContent="Demo savings updated by "+money(amount)+". No real money was added.";
+ document.getElementById("depositAmount").value="";
+ update();
+}
+
+function withdraw(){
+ const amount=Number(document.getElementById("withdrawAmount").value);
+ if(!validAmount(amount)){
+  alert("Please enter a valid amount.");
+  return;
+ }
+ if(amount>savings){
+  alert("Insufficient demo savings balance.");
+  return;
+ }
+ savings-=amount;
+ totalWithdrawals+=amount;
+ history.unshift({type:"Demo Withdrawal",amount,date:new Date().toLocaleString("en-MY")});
+ document.getElementById("withdrawResult").className="result";
+ document.getElementById("withdrawResult").textContent="Demo withdrawal of "+money(amount)+" recorded. No real money was transferred.";
+ document.getElementById("withdrawAmount").value="";
+ update();
+}
+
+function renderHistory(){
+ const container=document.getElementById("history");
+ container.replaceChildren();
+ if(history.length===0){
+  container.textContent="No demo activity yet. / Tiada aktiviti demo.";
+  return;
+ }
+ history.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="activity";
+  const info=document.createElement("div");
+  info.textContent=item.type;
+  const date=document.createElement("small");
+  date.textContent=item.date;
+  info.appendChild(date);
+  const amount=document.createElement("strong");
+  amount.style.color=item.type==="Demo Deposit"?"#16834b":"#b45309";
+  amount.textContent=(item.type==="Demo Deposit"?"+ ":"− ")+money(item.amount);
+  row.append(info,amount);
+  container.appendChild(row);
+ });
+}
+update();
+</script>
+</body>
+</html>

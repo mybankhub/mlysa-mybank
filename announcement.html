@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | Announcements</title>
+<style>
+:root{--navy:#10264B;--navy2:#183967;--gold:#F5C400;--bg:#F2F4F8;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243A}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:21px;font-weight:900;color:var(--gold)}
+.sub{font-size:10px;color:#ddd;letter-spacing:1px;margin-top:4px}
+.back{color:var(--gold);border:1px solid var(--gold);padding:10px;border-radius:8px;text-decoration:none;font-size:12px}
+main{max-width:780px;margin:27px auto;padding:0 15px 35px}
+h1{color:var(--navy);font-size:25px;margin-bottom:5px}
+.muted{font-size:13px;color:var(--muted)}
+.card{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:19px;margin:16px 0;box-shadow:0 5px 18px #10264b0b}
+.hero{background:linear-gradient(135deg,#10264B,#183967);color:white;border-radius:15px;padding:24px;border-bottom:4px solid var(--gold)}
+.hero small{color:#e5eaf2;letter-spacing:1px;font-size:11px}
+.hero h2{font-size:23px;margin:12px 0 8px;color:var(--gold)}
+.hero p{font-size:13px;line-height:1.7;color:#e3e9f2}
+.title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:13px}
+.notice-item{padding:17px 0;border-bottom:1px solid #e8edf3}
+.notice-item:last-child{border:0}
+.tag{display:inline-block;background:#fff4bd;color:#665000;padding:5px 9px;border-radius:5px;font-size:10px;font-weight:bold}
+.tag.urgent{background:#fde8e8;color:#a12b2b}
+.tag.info{background:#e8f0ff;color:#234b85}
+.notice-item h3{color:var(--navy);font-size:16px;margin:10px 0 6px}
+.notice-item p{font-size:13px;line-height:1.7;color:#657286;margin:0}
+.date{font-size:11px;color:#8994a5;margin-top:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filter{border:1px solid #dce2ea;background:white;color:var(--navy);padding:9px 13px;border-radius:20px;font-size:12px;cursor:pointer}
+.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:13px;border-radius:7px;color:#685514;font-size:12px;line-height:1.7}
+footer{background:var(--navy);border-top:3px solid var(--gold);color:white;text-align:center;padding:20px;font-size:11px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="brand">MyBank</div>
+<div class="sub">MLYSA FINANCIAL PLATFORM</div>
+</div>
+<a class="back" href="dashboard-new.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>Announcement Centre</h1>
+<p class="muted">Official Notices · Pengumuman Rasmi</p>
+
+<section class="hero">
+<small>OFFICIAL MYBANK INFORMATION</small>
+<h2>Stay Updated.</h2>
+<p>Read official announcements, important notices and service updates from MyBank Management.</p>
+</section>
+
+<div class="filters">
+<button class="filter active" onclick="filterItems('all',this)">All / Semua</button>
+<button class="filter" onclick="filterItems('important',this)">Important</button>
+<button class="filter" onclick="filterItems('maintenance',this)">Maintenance</button>
+<button class="filter" onclick="filterItems('general',this)">General</button>
+</div>
+
+<section class="card">
+<div class="title">Official Announcements / Pengumuman Rasmi</div>
+<div id="announcementList"></div>
+</section>
+
+<section class="card">
+<div class="title">Notification System / Sistem Notifikasi</div>
+<p class="muted" style="line-height:1.8">
+Official announcements may include notification mentions such as @everyone, @here, @Staff and @Management when the management system is connected.
+<br><br>
+Pengumuman rasmi boleh disertakan ping seperti @everyone, @here, @Staff dan @Management apabila sistem pengurusan disambungkan.
+</p>
+</section>
+
+<div class="notice">
+<strong>OFFICIAL NOTICE / NOTIS RASMI</strong><br>
+The announcements shown here are sample preview content. Only authorised management personnel will be able to publish official announcements after backend integration.
+<br><br>
+Pengumuman di sini ialah kandungan contoh. Hanya pihak pengurusan yang diberi kebenaran boleh menerbitkan pengumuman rasmi selepas integrasi backend.
+</div>
+</main>
+
+<footer>
+<strong style="color:#F5C400">MYBANK</strong><br>
+MLYSA FINANCIAL PLATFORM<br>
+Community project · Projek komuniti<br>
+© 2026 MyBank. All Rights Reserved.
+</footer>
+
+<script>
+const announcements=[
+{
+category:"important",
+tag:"IMPORTANT",
+style:"urgent",
+title:"Welcome to MyBank",
+description:"Welcome to the MyBank community platform. Please follow official channels for verified information and updates.",
+date:"Preview Content"
+},
+{
+category:"maintenance",
+tag:"MAINTENANCE",
+style:"info",
+title:"Platform Maintenance Notice",
+description:"Maintenance announcements will be published here when scheduled maintenance is planned. No maintenance schedule has been confirmed in this preview.",
+date:"Preview Content"
+},
+{
+category:"general",
+tag:"GENERAL",
+style:"",
+title:"Official Communication",
+description:"Users are encouraged to refer to official MyBank announcements for platform information and community updates.",
+date:"Preview Content"
+}
+];
+
+function renderItems(category){
+ const list=document.getElementById("announcementList");
+ list.replaceChildren();
+ const filtered=announcements.filter(item=>category==="all"||item.category===category);
+
+ if(!filtered.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="No announcements available. / Tiada pengumuman.";
+  list.appendChild(empty);
+  return;
+ }
+
+ filtered.forEach(item=>{
+  const article=document.createElement("article");
+  article.className="notice-item";
+
+  const tag=document.createElement("span");
+  tag.className="tag "+item.style;
+  tag.textContent=item.tag;
+
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+
+  const desc=document.createElement("p");
+  desc.textContent=item.description;
+
+  const date=document.createElement("div");
+  date.className="date";
+  date.textContent=item.date;
+
+  article.append(tag,title,desc,date);
+  list.appendChild(article);
+ });
+}
+
+function filterItems(category,button){
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderItems(category);
+}
+
+renderItems("all");
+</script>
+</body>
+</html>

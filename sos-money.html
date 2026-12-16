@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | SOS Money</title>
+<style>
+:root{--navy:#10264B;--navy2:#183967;--gold:#F5C400;--bg:#F2F4F8;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243A}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:21px;font-weight:900;color:var(--gold)}
+.sub{font-size:10px;color:#ddd;letter-spacing:1px;margin-top:4px}
+.back{color:var(--gold);border:1px solid var(--gold);padding:10px;border-radius:8px;text-decoration:none;font-size:12px}
+main{max-width:720px;margin:25px auto;padding:0 15px 35px}
+h1{color:var(--navy);font-size:25px;margin-bottom:5px}
+.muted{color:var(--muted);font-size:13px}
+.card{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:20px;margin:17px 0;box-shadow:0 5px 18px #10264b0b}
+.banner{background:var(--navy);color:white;border-radius:12px;padding:23px}
+.banner small{color:var(--gold);font-weight:bold;letter-spacing:1px}
+.amount{font-size:34px;font-weight:900;color:var(--gold);margin:12px 0}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.benefit{background:#ffffff16;padding:10px 5px;border-radius:8px;text-align:center;font-size:11px}
+h3{color:var(--navy);font-size:16px}
+label{display:block;font-size:12px;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce2ea;border-radius:8px;font-size:14px;background:#fbfcfe}
+textarea{min-height:85px;resize:vertical}
+.btn{width:100%;padding:14px;border:0;border-radius:8px;background:var(--navy);color:white;font-weight:bold;margin-top:16px;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:13px;border-radius:7px;font-size:12px;line-height:1.6;color:#685514;margin:15px 0}
+.result{display:none;background:#edf7f0;padding:15px;border-radius:9px;margin-top:15px;color:#17633b;font-size:13px}
+footer{background:var(--navy);border-top:3px solid var(--gold);color:white;text-align:center;padding:20px;font-size:11px;line-height:1.8}
+@media(max-width:430px){.benefits{grid-template-columns:1fr}.amount{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">MyBank</div><div class="sub">MLYSA FINANCIAL PLATFORM</div></div>
+ <a class="back" href="dashboard-new.html">← Dashboard</a>
+</header>
+<main>
+<h1>SOS Money</h1>
+<p class="muted">Community Assistance Programme · Program Bantuan Komuniti</p>
+
+<section class="banner">
+ <small>MYBANK MONTHLY ASSISTANCE</small>
+ <div class="amount">RM 2,000</div>
+ <div>Monthly assistance allocation / Peruntukan bantuan bulanan</div>
+ <div class="benefits">
+  <div class="benefit">0% Interest<br>Tiada faedah</div>
+  <div class="benefit">No Repayment<br>Tiada bayaran balik</div>
+  <div class="benefit">Community Aid<br>Bantuan komuniti</div>
+ </div>
+</section>
+
+<section class="card">
+<h3>Programme Information / Maklumat Program</h3>
+<p class="muted" style="line-height:1.8">
+SOS Money is a community assistance programme with a maximum allocation of RM2,000 per eligible applicant per month, subject to programme funds and management approval.
+<br><br>
+SOS Money ialah program bantuan komuniti dengan peruntukan maksimum RM2,000 bagi setiap pemohon yang layak setiap bulan, tertakluk kepada dana program dan kelulusan pihak pengurusan.
+</p>
+<div class="notice">
+<strong>IMPORTANT / PENTING</strong><br>
+Submitting this form does not guarantee approval or payment. This is a demo application until connected to the MyBank backend.
+<br><br>
+Penghantaran borang tidak menjamin kelulusan atau pembayaran. Ini permohonan demo sehingga disambungkan kepada backend MyBank.
+</div>
+</section>
+
+<section class="card">
+<h3>Assistance Application / Permohonan Bantuan</h3>
+<form id="application">
+<label>Full Name / Nama Penuh</label>
+<input id="name" required maxlength="70" placeholder="Enter your full name">
+
+<label>MyBank Account ID / ID Akaun</label>
+<input id="account" required maxlength="40" placeholder="Enter account ID">
+
+<label>Requested Amount / Jumlah Dipohon</label>
+<select id="amountSelect" required>
+<option value="">Select amount</option>
+<option value="500">RM500</option>
+<option value="1000">RM1,000</option>
+<option value="1500">RM1,500</option>
+<option value="2000">RM2,000</option>
+</select>
+
+<label>Purpose / Tujuan Permohonan</label>
+<select id="purpose" required>
+<option value="">Select purpose</option>
+<option>Emergency / Kecemasan</option>
+<option> Needs / Keperluan </option>
+<option>Bayar Hutang / </option>
+<option>Other / Lain-lain</option>
+</select>
+
+<label>Additional Explanation / Penjelasan Tambahan</label>
+<textarea id="details" maxlength="500" placeholder="Explain your application..."></textarea>
+
+<button class="btn gold" type="submit">SUBMIT APPLICATION / HANTAR PERMOHONAN</button>
+</form>
+<div class="result" id="result"></div>
+</section>
+</main>
+<footer><strong style="color:#F5C400">MYBANK</strong><br>Community project · Projek komuniti<br>© 2026 MyBank. All Rights Reserved.</footer>
+<script>
+document.getElementById("application").addEventListener("submit",function(e){
+ e.preventDefault();
+ const data={
+  id:"SOS-DEMO-"+Date.now(),
+  name:document.getElementById("name").value.trim(),
+  account:document.getElementById("account").value.trim(),
+  amount:document.getElementById("amountSelect").value,
+  purpose:document.getElementById("purpose").value,
+  details:document.getElementById("details").value.trim(),
+  status:"DEMO - NOT SUBMITTED TO SERVER",
+  date:new Date().toLocaleString()
+ };
+ if(!data.name||!data.account||!data.amount||!data.purpose)return;
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").innerHTML=
+ "<strong>Demo application created.</strong><br>Reference: "+data.id+
+ "<br>Amount: RM"+data.amount+
+ "<br>Status: Pending demo only"+
+ "<br><small>No real application or payment has been submitted.</small>";
+});
+</script>
+</body>
+</html>

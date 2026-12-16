@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | Vaults</title>
+<style>
+:root{--navy:#10264B;--navy2:#183967;--gold:#F5C400;--bg:#F2F4F8;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243A}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:21px;font-weight:900;color:var(--gold)}
+.sub{font-size:10px;color:#ddd;letter-spacing:1px;margin-top:4px}
+.back{color:var(--gold);border:1px solid var(--gold);padding:10px;border-radius:8px;text-decoration:none;font-size:12px}
+main{max-width:780px;margin:27px auto;padding:0 15px 35px}
+h1{color:var(--navy);font-size:25px;margin-bottom:5px}
+.muted{font-size:13px;color:var(--muted)}
+.card{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:19px;margin:16px 0;box-shadow:0 5px 18px #10264b0b}
+.hero{background:linear-gradient(135deg,#10264B,#183967);color:white;border-radius:15px;padding:24px;border-bottom:4px solid var(--gold)}
+.hero small{color:#e5eaf2;letter-spacing:1px;font-size:11px}
+.hero h2{font-size:23px;margin:12px 0 8px;color:var(--gold)}
+.hero p{font-size:13px;line-height:1.7;color:#e3e9f2}
+.title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:13px}
+.vault{border:1px solid #e4e9f0;border-radius:11px;padding:17px;margin-top:12px;background:#fbfcfe}
+.vault-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vault h3{font-size:15px;color:var(--navy);margin:0}
+.vault p{font-size:12px;color:var(--muted);line-height:1.6}
+.vault-balance{font-size:22px;font-weight:900;color:var(--navy);margin:12px 0}
+.tag{font-size:10px;font-weight:bold;padding:5px 8px;border-radius:5px;background:#fff4bd;color:#665000}
+.field{margin:14px 0}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid #dce2ea;border-radius:8px;font-size:14px;background:#fbfcfe}
+.btn{width:100%;padding:13px;border:0;border-radius:8px;background:var(--navy);color:white;font-weight:bold;margin-top:10px;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.action{background:#f7f8fa;border:1px solid #e4e9f0;border-left:4px solid var(--gold);border-radius:9px;padding:14px;text-align:left;cursor:pointer;color:var(--navy);font-weight:bold}
+.action small{display:block;color:var(--muted);font-weight:normal;margin-top:5px}
+.hidden{display:none}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:13px;border-radius:7px;color:#685514;font-size:12px;line-height:1.7}
+.result{padding:13px;background:#edf7f0;color:#17633b;border-radius:8px;font-size:12px;margin-top:12px;line-height:1.6}
+.activity{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #e8edf3;font-size:12px}
+.activity:last-child{border:0}
+.activity small{display:block;color:var(--muted);margin-top:5px}
+footer{background:var(--navy);border-top:3px solid var(--gold);color:white;text-align:center;padding:20px;font-size:11px;line-height:1.8}
+@media(max-width:430px){.card{padding:16px}.vault-balance{font-size:19px}}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="brand">MyBank</div>
+<div class="sub">MLYSA FINANCIAL PLATFORM</div>
+</div>
+<a class="back" href="dashboard-new.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>MyBank Vaults</h1>
+<p class="muted">Personal Vault Management · Pengurusan Simpanan Khas</p>
+
+<section class="hero">
+<small>MYBANK VAULT SYSTEM</small>
+<h2>Organise Your Goals.</h2>
+<p>Create separate virtual vaults to organise your savings goals and track your progress.</p>
+</section>
+
+<section class="card">
+<div class="title">Vault Overview / Ringkasan Vault</div>
+<div class="vault-balance" id="totalBalance">RM 0.00</div>
+<p class="muted">Total Vault Balance / Jumlah Baki Vault</p>
+<div class="activity"><span>Number of Vaults</span><strong id="vaultCount">0</strong></div>
+<div class="activity"><span>Vault Status</span><strong style="color:#16834b">ACTIVE (DEMO)</strong></div>
+</section>
+
+<section class="card">
+<div class="title">Your Vaults / Vault Anda</div>
+<div id="vaultList">
+<div class="muted">No vaults created yet. / Belum ada vault.</div>
+</div>
+<button class="btn gold" onclick="showCreate()">＋ CREATE NEW VAULT</button>
+</section>
+
+<section class="card hidden" id="createPanel">
+<div class="title">Create a Vault / Cipta Vault</div>
+<div class="field">
+<label>Vault Name / Nama Vault</label>
+<input id="vaultName" maxlength="35" placeholder="Example: New Laptop">
+</div>
+<div class="field">
+<label>Savings Goal / Sasaran Simpanan (RM)</label>
+<input id="vaultGoal" type="number" min="1" max="1000000" step="0.01" placeholder="Enter target amount">
+</div>
+<button class="btn gold" onclick="createVault()">CREATE VAULT</button>
+<button class="btn" onclick="closeCreate()">CANCEL</button>
+<div id="createResult"></div>
+</section>
+
+<section class="card hidden" id="managePanel">
+<div class="title" id="manageTitle">Manage Vault</div>
+<div class="field">
+<label>Amount / Jumlah (RM)</label>
+<input id="vaultAmount" type="number" min="0.01" max="100000" step="0.01" placeholder="Enter amount">
+</div>
+<div class="actions">
+<button class="action" onclick="moveMoney('add')">＋ Add Savings<small>Tambah simpanan</small></button>
+<button class="action" onclick="moveMoney('remove')">− Remove Savings<small>Keluarkan simpanan</small></button>
+</div>
+<button class="btn" onclick="closeManage()">CLOSE</button>
+<div id="manageResult"></div>
+</section>
+
+<section class="card">
+<div class="title">Vault Information / Maklumat Vault</div>
+<div class="activity"><span>Vault Type</span><strong>Personal Goal Vault</strong></div>
+<div class="activity"><span>Currency</span><strong>MYR (RM)</strong></div>
+<div class="activity"><span>Interest</span><strong>Not applicable</strong></div>
+<div class="activity"><span>Mode</span><strong>DEMO</strong></div>
+</section>
+
+<div class="notice">
+<strong>IMPORTANT / PENTING</strong><br>
+Vaults are virtual savings organisers for demonstration purposes. Amounts are temporary and are not transferred from your actual MyBank account.
+<br><br>
+Vault ialah ruang pengurusan sasaran simpanan secara maya. Jumlah yang dipaparkan adalah sementara dan tidak dipindahkan daripada akaun MyBank sebenar.
+</div>
+</main>
+
+<footer>
+<strong style="color:#F5C400">MYBANK</strong><br>
+MLYSA FINANCIAL PLATFORM<br>
+Community project · Projek komuniti<br>
+© 2026 MyBank. All Rights Reserved.
+</footer>
+
+<script>
+let vaults=[];
+let selectedVault=null;
+
+function money(n){
+ return "RM "+n.toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function update(){
+ const total=vaults.reduce((sum,v)=>sum+v.balance,0);
+ document.getElementById("totalBalance").textContent=money(total);
+ document.getElementById("vaultCount").textContent=vaults.length;
+ renderVaults();
+}
+
+function renderVaults(){
+ const list=document.getElementById("vaultList");
+ list.replaceChildren();
+
+ if(!vaults.length){
+  const empty=document.createElement("div");
+  empty.className="muted";
+  empty.textContent="No vaults created yet. / Belum ada vault.";
+  list.appendChild(empty);
+  return;
+ }
+
+ vaults.forEach((vault,index)=>{
+  const box=document.createElement("div");
+  box.className="vault";
+
+  const top=document.createElement("div");
+  top.className="vault-top";
+
+  const name=document.createElement("h3");
+  name.textContent=vault.name;
+
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent="ACTIVE";
+
+  top.append(name,tag);
+
+  const balance=document.createElement("div");
+  balance.className="vault-balance";
+  balance.textContent=money(vault.balance);
+
+  const description=document.createElement("p");
+  description.textContent="Goal: "+money(vault.goal);
+
+  const progress=document.createElement("p");
+  const percentage=Math.min(100,(vault.balance/vault.goal)*100);
+  progress.textContent="Progress: "+percentage.toFixed(1)+"%";
+
+  const button=document.createElement("button");
+  button.className="btn";
+  button.textContent="MANAGE VAULT";
+  button.addEventListener("click",()=>openManage(index));
+
+  box.append(top,balance,description,progress,button);
+  list.appendChild(box);
+ });
+}
+
+function showCreate(){
+ closeManage();
+ document.getElementById("createPanel").classList.remove("hidden");
+}
+function closeCreate(){
+ document.getElementById("createPanel").classList.add("hidden");
+}
+function openManage(index){
+ closeCreate();
+ selectedVault=index;
+ document.getElementById("manageTitle").textContent="Manage: "+vaults[index].name;
+ document.getElementById("managePanel").classList.remove("hidden");
+ document.getElementById("manageResult").textContent="";
+}
+function closeManage(){
+ document.getElementById("managePanel").classList.add("hidden");
+ selectedVault=null;
+}
+
+function createVault(){
+ const name=document.getElementById("vaultName").value.trim();
+ const goal=Number(document.getElementById("vaultGoal").value);
+
+ if(!name||name.length>35){
+  alert("Please enter a valid vault name.");
+  return;
+ }
+ if(!Number.isFinite(goal)||goal<=0||goal>1000000){
+  alert("Enter a valid goal up to RM1,000,000.");
+  return;
+ }
+ if(vaults.length>=10){
+  alert("Maximum 10 demo vaults allowed.");
+  return;
+ }
+
+ vaults.push({name,goal,balance:0});
+ document.getElementById("vaultName").value="";
+ document.getElementById("vaultGoal").value="";
+ document.getElementById("createResult").className="result";
+ document.getElementById("createResult").textContent="Demo vault created successfully.";
+ update();
+}
+
+function moveMoney(action){
+ if(selectedVault===null)return;
+
+ const amount=Number(document.getElementById("vaultAmount").value);
+ if(!Number.isFinite(amount)||amount<=0||amount>100000){
+  alert("Enter a valid amount up to RM100,000.");
+  return;
+ }
+
+ const vault=vaults[selectedVault];
+
+ if(action==="add"){
+  vault.balance+=amount;
+ }else{
+  if(amount>vault.balance){
+   alert("Insufficient demo vault balance.");
+   return;
+  }
+  vault.balance-=amount;
+ }
+
+ document.getElementById("vaultAmount").value="";
+ document.getElementById("manageResult").className="result";
+ document.getElementById("manageResult").textContent=
+  action==="add"
+  ?"Demo savings added: "+money(amount)
+  :"Demo savings removed: "+money(amount);
+
+ update();
+}
+
+update();
+</script>
+</body>
+</html>

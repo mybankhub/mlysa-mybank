@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | Premium Dashboard</title>
+
+<style>
+:root {
+  --navy:#10264B;
+  --navy-light:#193963;
+  --gold:#F5C400;
+  --bg:#F1F3F7;
+  --white:#fff;
+  --muted:#778397;
+  --line:#E6EAF0;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--navy);
+}
+
+.site-header {
+  background:var(--navy);
+  border-bottom:3px solid var(--gold);
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  z-index:5;
+}
+
+.brand-wrap {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.brand-mark {
+  width:42px;
+  height:42px;
+  border-radius:9px;
+  background:var(--gold);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.brand-mark img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.brand {
+  font-size:21px;
+  font-weight:800;
+  color:var(--gold);
+}
+
+.subtitle {
+  font-size:9px;
+  color:#fff;
+  letter-spacing:1.1px;
+  margin-top:3px;
+  font-weight:700;
+}
+
+.menu-wrap { position:relative; }
+
+.menu-button {
+  width:40px;
+  height:40px;
+  border:1px solid #65748B;
+  background:transparent;
+  border-radius:8px;
+  color:white;
+  font-size:24px;
+  cursor:pointer;
+}
+
+.menu-panel {
+  display:none;
+  position:absolute;
+  right:0;
+  top:48px;
+  width:210px;
+  background:var(--navy);
+  border:1px solid var(--gold);
+  border-radius:10px;
+  padding:7px;
+  box-shadow:0 12px 28px #0003;
+}
+
+.menu-panel.show { display:block; }
+
+.menu-panel button {
+  display:block;
+  width:100%;
+  padding:12px;
+  border:0;
+  background:transparent;
+  color:white;
+  text-align:left;
+  font-size:13px;
+  border-radius:6px;
+}
+
+.menu-panel button:hover { background:var(--navy-light); }
+
+.menu-icon {
+  color:var(--gold);
+  display:inline-block;
+  width:27px;
+}
+
+.container {
+  width:90%;
+  max-width:1120px;
+  margin:30px auto 60px;
+}
+
+.eyebrow {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  margin-bottom:9px;
+}
+
+.page-title {
+  margin:0;
+  font-size:27px;
+  font-weight:800;
+}
+
+.page-description {
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0 23px;
+}
+
+/* PREMIUM ACCOUNT CARD */
+
+.account-card {
+  background:linear-gradient(120deg,#10264B,#18365F 75%,#244873);
+  border-radius:17px;
+  padding:25px;
+  color:white;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 12px 28px #10264B26;
+  border:1px solid #D6B52C;
+}
+
+.account-card:before,
+.account-card:after {
+  content:"";
+  position:absolute;
+  border:1px solid #F5C40022;
+  border-radius:50%;
+}
+
+.account-card:before {
+  width:270px;
+  height:270px;
+  right:-95px;
+  top:-160px;
+}
+
+.account-card:after {
+  width:190px;
+  height:190px;
+  right:-45px;
+  top:-110px;
+}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  z-index:1;
+}
+
+.card-brand {
+  font-size:23px;
+  font-weight:800;
+}
+
+.card-brand span { color:var(--gold); }
+
+.account-type {
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--gold);
+}
+
+.card-divider {
+  height:1px;
+  background:#FFFFFF30;
+  margin:21px 0;
+}
+
+.card-label {
+  color:#D3DCE9;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+.balance {
+  font-size:32px;
+  font-weight:800;
+  margin-top:8px;
+  letter-spacing:.5px;
+}
+
+.card-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-top:30px;
+  position:relative;
+  z-index:1;
+}
+
+.card-holder {
+  font-size:14px;
+  font-weight:700;
+  margin-top:7px;
+}
+
+.card-number {
+  color:#C4CDDA;
+  font-size:10px;
+  margin-top:6px;
+}
+
+.mb-emblem {
+  width:47px;
+  height:47px;
+  background:var(--gold);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.mb-emblem img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* SECTION */
+
+.dashboard-section { margin-top:32px; }
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.section-head h2 {
+  margin:0;
+  font-size:19px;
+  color:var(--navy);
+}
+
+.section-link {
+  font-size:11px;
+  font-weight:800;
+  color:#536D91;
+  text-decoration:none;
+}
+
+/* OVERVIEW */
+
+.overview-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.overview-item {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 3px 12px #10264B08;
+  border-top:3px solid var(--gold);
+}
+
+.ov-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.7px;
+}
+
+.ov-value {
+  font-size:20px;
+  font-weight:800;
+  margin-top:10px;
+}
+
+.ov-note {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* QUICK ACTIONS */
+
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.quick-action {
+  min-height:100px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:17px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:var(--navy);
+  text-decoration:none;
+  transition:.2s ease;
+  box-shadow:0 3px 12px #10264B08;
+  position:relative;
+}
+
+.quick-action:before {
+  content:"";
+  width:4px;
+  background:var(--gold);
+  position:absolute;
+  top:15px;
+  bottom:15px;
+  left:0;
+  border-radius:0 5px 5px 0;
+}
+
+.quick-action:hover {
+  transform:translateY(-3px);
+  border-color:#D9B52B;
+  box-shadow:0 8px 18px #10264B14;
+}
+
+.quick-icon {
+  flex-shrink:0;
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  background:var(--navy);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:700;
+}
+
+.quick-text {
+  font-size:13px;
+  font-weight:800;
+}
+
+.quick-sub {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* SERVICES */
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.service-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  min-height:145px;
+  position:relative;
+  overflow:hidden;
+}
+
+.service-card:after {
+  content:"";
+  position:absolute;
+  height:3px;
+  bottom:0;
+  left:0;
+  right:0;
+  background:var(--gold);
+}
+
+.service-icon {
+  width:42px;
+  height:42px;
+  border-radius:11px;
+  background:#FFF5C9;
+  color:var(--navy);
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  margin-bottom:13px;
+}
+
+.service-card h3 {
+  font-size:14px;
+  margin:0 0 7px;
+}
+
+.service-card p {
+  font-size:11px;
+  line-height:1.6;
+  color:var(--muted);
+  margin:0;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top:45px;
+  padding:22px 0;
+  border-top:1px solid var(--line);
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+}
+
+@media(max-width:650px) {
+  .container { width:91%; margin-top:24px; }
+  .page-title { font-size:23px; }
+  .balance { font-size:27px; }
+  .account-card { padding:20px; }
+  .overview-grid { grid-template-columns:1fr; gap:10px; }
+  .quick-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .quick-action { padding:13px 10px; gap:10px; min-height:90px; }
+  .quick-icon { width:39px; height:39px; font-size:19px; }
+  .quick-text { font-size:11px; }
+  .services-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="brand-wrap">
+    <div class="brand-mark">
+      <img src="mybank-logo.png" alt="MyBank">
+    </div>
+    <div>
+      <div class="brand">MyBank</div>
+      <div class="subtitle">MLYSA FINANCIAL PLATFORM</div>
+    </div>
+  </div>
+
+  <div class="menu-wrap">
+    <button class="menu-button" onclick="toggleMenu()">⋮</button>
+    <nav class="menu-panel" id="menuPanel">
+      <button> <span class="menu-icon">▤</span>News</button>
+      <button> <span class="menu-icon">◈</span>Announcement</button>
+      <button> <span class="menu-icon">▣</span>Vaults</button>
+      <button> <span class="menu-icon">▦</span>Company</button>
+      <button> <span class="menu-icon">◇</span>Loan</button>
+      <div style="height:1px;background:#FFFFFF22;margin:5px 0"></div>
+      <button><span class="menu-icon">?</span>Support</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <div class="eyebrow">MYBANK / CUSTOMER PORTAL</div>
+    <h1 class="page-title">Welcome to MyBank</h1>
+    <p class="page-description">Manage your MLYSA community account in one place.</p>
+  </section>
+
+  <section class="account-card">
+    <div class="card-top">
+      <div class="card-brand">My<span>Bank</span></div>
+      <div class="account-type">COMMUNITY ACCOUNT</div>
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-label">AVAILABLE BALANCE</div>
+    <div class="balance">RM ••••••</div>
+    <div class="card-bottom">
+      <div>
+        <div class="card-label">ACCOUNT HOLDER</div>
+        <div class="card-holder">MYBANK MEMBER</div>
+        <div class="card-number">Account: PREVIEW</div>
+      </div>
+      <div class="mb-emblem">
+        <img src="mybank-logo.png" alt="MyBank Emblem">
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="section-head">
+      <h2>Account Overview</h2>
+      <span class="section-link">MY ACCOUNT</span>
+    </div>
+    <div class="overview-grid">
+      <div class="overview-item">
+        <div class="ov-label">ACCOUNT STATUS</div>
+        <div class="ov-value">Active</div>
+        <div class="ov-note">Preview status</div>
+      </div>
+      <div class="overview-item">
+        <div class="ov-label">ACCOUNT TYPE</div>
+        <div class="ov-value">Standard</div>
+        <div class="ov-note">MLYSA Community Account</div>
+      </div>
+      <div class="overview-item">
+        <div class="ov-label">CURRENCY</div>
+        <div class="ov-value">MYR</div>
+        <div class="ov-note">Malaysian Ringgit</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="section-head">
+      <h2>Quick Actions</h2>
+      <span class="section-link">SERVICES</span>
+    </div>
+
+    <div class="quick-grid">
+      <a href="transfer.html" class="quick-action">
+        <div class="quick-icon">⇄</div>
+        <div><div class="quick-text">Transfer</div><div class="quick-sub">Send money</div></div>
+      </a>
+      <a href="#" class="quick-action">
+        <div class="quick-icon">▤</div>
+        <div><div class="quick-text">Tax / Cukai</div><div class="quick-sub">Tax services</div></div>
+      </a>
+      <a href="#" class="quick-action">
+        <div class="quick-icon">▧</div>
+        <div><div class="quick-text">Pay Bills</div><div class="quick-sub">Bill payments</div></div>
+      </a>
+      <a href="#" class="quick-action">
+        <div class="quick-icon">▣</div>
+        <div><div class="quick-text">Receipts</div><div class="quick-sub">Transaction records</div></div>
+      </a>
+      <a href="#" class="quick-action">
+        <div class="quick-icon">＋</div>
+        <div><div class="quick-text">SOS Money</div><div class="quick-sub">Emergency support</div></div>
+      </a>
+      <a href="#" class="quick-action">
+        <div class="quick-icon">▰</div>
+        <div><div class="quick-text">Check Card</div><div class="quick-sub">Card information</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="section-head">
+      <h2>MyBank Services</h2>
+      <span class="section-link">EXPLORE</span>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">▣</div>
+        <h3>MyBank Wallet</h3>
+        <p>Manage your virtual funds and community account.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◈</div>
+        <h3>Money Saving</h3>
+        <p>Organise and manage your savings in MyBank.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◇</div>
+        <h3>Money Loan</h3>
+        <p>Explore the community loan service.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 MyBank · MLYSA Financial Platform
+    <br><br>
+    Community currency platform · Not a real bank
+  </footer>
+
+<!-- MYBANK INFORMATION & FOOTER -->
+
+<style>
+/* INFORMATION PANEL */
+
+.info-panel {
+  background:#10264B;
+  color:#fff;
+  border-radius:13px;
+  padding:20px;
+  margin-top:16px;
+  border-left:4px solid #F5C400;
+}
+
+.info-heading {
+  color:#F5C400;
+  font-size:15px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.info-panel p {
+  font-size:12px;
+  line-height:1.7;
+  color:#E1E8F1;
+  margin:5px 0;
+}
+
+.warning-panel {
+  background:#FFF8DC;
+  border:1px solid #E8C94A;
+  border-left:4px solid #D9A900;
+  border-radius:13px;
+  padding:19px;
+  margin-top:15px;
+}
+
+.warning-heading {
+  color:#725600;
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:9px;
+}
+
+.warning-panel p {
+  color:#65552A;
+  font-size:12px;
+  line-height:1.7;
+  margin:5px 0;
+}
+
+/* DISCORD */
+
+.discord-panel {
+  margin-top:25px;
+  padding:25px 20px;
+  background:linear-gradient(125deg,#10264B,#183967);
+  border:1px solid #F5C400;
+  border-radius:15px;
+  color:white;
+  text-align:center;
+}
+
+.discord-panel h2 {
+  color:#F5C400;
+  font-size:20px;
+  margin:0 0 12px;
+}
+
+.discord-panel p {
+  color:#E1E8F1;
+  font-size:12px;
+  line-height:1.7;
+  margin:5px 0;
+}
+
+.discord-button {
+  display:inline-block;
+  margin-top:17px;
+  padding:12px 24px;
+  background:#F5C400;
+  color:#10264B;
+  font-size:12px;
+  font-weight:800;
+  text-decoration:none;
+  border-radius:8px;
+  transition:.2s;
+}
+
+.discord-button:hover {
+  background:#FFD83D;
+  transform:translateY(-2px);
+}
+
+/* FOOTER */
+
+.mybank-footer {
+  margin-top:35px;
+  padding:25px 18px;
+  background:#10264B;
+  border-top:3px solid #F5C400;
+  border-radius:13px 13px 0 0;
+  color:white;
+  text-align:center;
+}
+
+.footer-brand {
+  color:#F5C400;
+  font-size:20px;
+  font-weight:800;
+}
+
+.footer-subtitle {
+  font-size:9px;
+  letter-spacing:1px;
+  margin-top:5px;
+  color:#D8E0EB;
+}
+
+.footer-copy {
+  font-size:10px;
+  line-height:1.8;
+  color:#CBD5E1;
+  margin-top:18px;
+}
+
+.footer-divider {
+  height:1px;
+  background:#FFFFFF25;
+  margin:17px 0;
+}
+</style>
+
+<section class="dashboard-section">
+
+  <div class="section-head">
+    <h2>Information / Maklumat</h2>
+  </div>
+
+  <div class="info-panel">
+    <div class="info-heading">ℹ MYBANK INFORMATION</div>
+
+    <p>
+      MyBank is a virtual community currency platform developed
+      for the MLYSA community.
+    </p>
+
+    <p>
+      MyBank merupakan platform mata wang komuniti maya
+      yang dibangunkan untuk komuniti MLYSA.
+    </p>
+  </div>
+
+  <div class="warning-panel">
+    <div class="warning-heading">⚠ IMPORTANT NOTICE / AMARAN PENTING</div>
+
+    <p>
+      MyBank is a community project and is not a licensed bank
+      or financial institution. All balances and transactions
+      are virtual and intended for community use only.
+    </p>
+
+    <p>
+      MyBank ialah projek komuniti dan bukan bank atau institusi
+      kewangan berlesen. Semua baki dan transaksi adalah maya
+      serta untuk kegunaan komuniti sahaja.
+    </p>
+  </div>
+
+</section>
+
+<!-- DISCORD COMMUNITY -->
+
+<section class="discord-panel">
+
+  <h2>Join Our Discord Server</h2>
+
+  <p>
+    Join our official Discord server for news, updates
+    and support.
+  </p>
+
+  <p>
+    Sertai server Discord rasmi kami untuk berita,
+    maklumat lanjut dan bantuan.
+  </p>
+
+  <a
+    href="https://discord.gg/9s3qj6xqk4"
+    class="discord-button"
+    target="_blank"
+    rel="noopener noreferrer">
+    JOIN DISCORD SERVER
+  </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="mybank-footer">
+
+  <div class="footer-brand">MyBank</div>
+
+  <div class="footer-subtitle">
+    MLYSA FINANCIAL PLATFORM
+  </div>
+
+  <div class="footer-divider"></div>
+
+  <div class="footer-copy">
+    © 2026 MyBank. All Rights Reserved.<br>
+    Hak Cipta Terpelihara.<br><br>
+    Virtual Community Currency Platform<br>
+    Platform Mata Wang Komuniti Maya
+  </div>
+</footer>
+
+<!-- END PART 3 -->
+  
+</main>
+
+<script>
+function toggleMenu() {
+  document.getElementById("menuPanel").classList.toggle("show");
+}
+
+document.addEventListener("click", function(event) {
+  const menu = document.querySelector(".menu-wrap");
+  if (!menu.contains(event.target)) {
+    document.getElementById("menuPanel").classList.remove("show");
+  }
+});
+</script>
+
+</body>
+</html>

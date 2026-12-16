@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | Transfer</title>
+
+<style>
+:root{
+  --navy:#10264B;
+  --navy2:#183967;
+  --gold:#F5C400;
+  --bg:#F2F4F8;
+  --white:#fff;
+  --text:#17243A;
+  --muted:#718096;
+  --border:#E4E9F0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:17px 5%;
+  border-bottom:4px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.logo{
+  width:43px;height:43px;
+  border-radius:10px;
+  object-fit:contain;
+  background:white;
+}
+.brand-name{
+  color:var(--gold);
+  font-size:21px;
+  font-weight:800;
+}
+.brand-sub{
+  font-size:10px;
+  letter-spacing:1px;
+  color:#dce4f0;
+  margin-top:3px;
+}
+.back{
+  color:var(--gold);
+  text-decoration:none;
+  border:1px solid var(--gold);
+  padding:10px 13px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:bold;
+}
+.container{
+  max-width:760px;
+  margin:27px auto;
+  padding:0 16px 35px;
+}
+.page-title{
+  color:var(--navy);
+  font-size:25px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:22px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:21px;
+  margin-bottom:17px;
+  box-shadow:0 5px 18px rgba(16,38,75,.045);
+}
+.section-title{
+  color:var(--navy);
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:17px;
+}
+.field{margin-bottom:16px}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#34445e;
+  margin-bottom:8px;
+}
+input,textarea{
+  width:100%;
+  border:1px solid #DCE2EA;
+  background:#FBFCFE;
+  padding:14px;
+  border-radius:9px;
+  outline:none;
+  font-size:14px;
+  color:var(--text);
+}
+input:focus,textarea:focus{
+  border-color:var(--navy2);
+  box-shadow:0 0 0 3px rgba(24,57,103,.08);
+}
+textarea{resize:vertical;min-height:75px}
+.amount-wrap{position:relative}
+.currency{
+  position:absolute;
+  left:14px;top:15px;
+  color:var(--navy);
+  font-weight:800;
+}
+.amount-wrap input{padding-left:55px}
+.notice{
+  background:#FFF9DB;
+  border-left:4px solid var(--gold);
+  padding:13px;
+  border-radius:7px;
+  color:#655313;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+.summary{
+  background:#F5F7FA;
+  border-radius:10px;
+  padding:15px;
+  margin-top:16px;
+}
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 0;
+  font-size:13px;
+  border-bottom:1px solid #E4E9F0;
+}
+.summary-row:last-child{border:0}
+.summary-row span:first-child{color:var(--muted)}
+.summary-row strong{text-align:right;overflow-wrap:anywhere}
+.total{
+  color:var(--navy);
+  font-size:20px;
+  font-weight:900;
+}
+.btn{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:15px;
+  background:var(--navy);
+  color:white;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:10px;
+}
+.btn:hover{background:var(--navy2)}
+.btn-gold{
+  background:var(--gold);
+  color:var(--navy);
+}
+.btn-gold:hover{background:#e3b600}
+.hidden{display:none!important}
+.success{
+  text-align:center;
+  padding:12px 5px;
+}
+.success-icon{
+  width:62px;height:62px;
+  background:#E8F7EF;
+  color:#16834B;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  margin:0 auto 15px;
+}
+.receipt{
+  border:1px dashed #AAB5C5;
+  padding:17px;
+  border-radius:10px;
+  margin-top:18px;
+  text-align:left;
+}
+.receipt h3{
+  text-align:center;
+  color:var(--navy);
+}
+footer{
+  background:var(--navy);
+  color:#dce4f0;
+  text-align:center;
+  padding:20px 12px;
+  border-top:3px solid var(--gold);
+  font-size:11px;
+  line-height:1.8;
+}
+footer strong{color:var(--gold)}
+@media(max-width:480px){
+  header{padding:14px 4%}
+  .brand-name{font-size:18px}
+  .logo{width:37px;height:37px}
+  .back{font-size:10px;padding:9px}
+  .card{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="mybank-logo.png" class="logo"
+      onerror="this.style.display='none'" alt="MyBank Logo">
+    <div>
+      <div class="brand-name">MyBank</div>
+      <div class="brand-sub">MLYSA FINANCIAL PLATFORM</div>
+    </div>
+  </div>
+  <a class="back" href="dashboard-new.html">← Dashboard</a>
+</header>
+
+<main class="container">
+
+  <div class="page-title">Money Transfer</div>
+  <div class="subtitle">Pemindahan Wang · Secure Community Transfer</div>
+
+  <div id="transferForm">
+
+    <section class="card">
+      <div class="section-title">01. Recipient Details / Maklumat Penerima</div>
+
+      <div class="field">
+        <label>Recipient Account Number / Nombor Akaun</label>
+        <input id="account" type="text"
+          placeholder="Enter recipient account number"
+          maxlength="30" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label>Recipient Name / Nama Penerima</label>
+        <input id="recipient" type="text"
+          placeholder="Enter recipient name"
+          maxlength="60">
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">02. Transfer Details / Butiran Pemindahan</div>
+
+      <div class="field">
+        <label>Transfer Amount / Jumlah Pemindahan</label>
+        <div class="amount-wrap">
+          <span class="currency">RM</span>
+          <input id="amount" type="number"
+            placeholder="0.00" min="0.01" step="0.01">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Transaction Note / Nota Transaksi (Optional)</label>
+        <textarea id="note"
+          placeholder="Enter transaction description..."></textarea>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>INFORMATION / MAKLUMAT</strong><br>
+      This is currently a demonstration transfer interface.
+      No real balance or database transaction will be changed.
+      <br><br>
+      Ini merupakan paparan demonstrasi. Tiada baki sebenar atau
+      transaksi database akan diubah.
+    </div>
+
+    <button class="btn" onclick="reviewTransfer()">
+      REVIEW TRANSFER / SEMAK PEMINDAHAN
+    </button>
+  </div>
+
+  <section class="card hidden" id="review">
+    <div class="section-title">03. Review & Confirmation / Semakan</div>
+
+    <div class="summary">
+      <div class="summary-row">
+        <span>Recipient / Penerima</span>
+        <strong id="reviewName"></strong>
+      </div>
+      <div class="summary-row">
+        <span>Account / Akaun</span>
+        <strong id="reviewAccount"></strong>
+      </div>
+      <div class="summary-row">
+        <span>Note / Nota</span>
+        <strong id="reviewNote">-</strong>
+      </div>
+      <div class="summary-row">
+        <span>Transfer Amount / Jumlah</span>
+        <strong class="total" id="reviewAmount"></strong>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:16px">
+      Please verify all recipient details before proceeding.
+      Sila pastikan semua maklumat penerima adalah betul.
+    </div>
+
+    <button class="btn btn-gold" onclick="confirmTransfer()">
+      CONFIRM DEMO TRANSFER / SAHKAN DEMO
+    </button>
+    <button class="btn" onclick="backToForm()">
+      EDIT DETAILS / KEMBALI
+    </button>
+  </section>
+
+  <section class="card hidden" id="success">
+    <div class="success">
+      <div class="success-icon">✓</div>
+      <h2 style="color:#16834B">Demo Completed</h2>
+      <p style="color:#718096;font-size:13px">
+        Demonstration flow completed successfully.<br>
+        Aliran demonstrasi berjaya diselesaikan.
+      </p>
+    </div>
+
+    <div class="receipt" id="receipt">
+      <h3>MyBank Transaction Receipt</h3>
+      <div class="summary-row">
+        <span>Status</span><strong style="color:#16834B">DEMO ONLY</strong>
+      </div>
+      <div class="summary-row">
+        <span>Reference ID</span><strong id="ref"></strong>
+      </div>
+      <div class="summary-row">
+        <span>Recipient</span><strong id="receiptName"></strong>
+      </div>
+      <div class="summary-row">
+        <span>Account</span><strong id="receiptAccount"></strong>
+      </div>
+      <div class="summary-row">
+        <span>Amount</span><strong id="receiptAmount"></strong>
+      </div>
+      <div class="summary-row">
+        <span>Date</span><strong id="receiptDate"></strong>
+      </div>
+      <p style="font-size:11px;color:#718096;text-align:center;margin-top:17px">
+        This receipt is for demonstration only. Not proof of a real transfer.
+      </p>
+    </div>
+
+    <button class="btn btn-gold" onclick="window.print()">
+      PRINT / SAVE RECEIPT
+    </button>
+    <button class="btn" onclick="location.href='dashboard-new.html'">
+      BACK TO DASHBOARD
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <strong>MYBANK</strong> · MLYSA FINANCIAL PLATFORM<br>
+  Community project. Not a real financial institution.<br>
+  Projek komuniti. Bukan institusi kewangan sebenar.<br>
+  © 2026 MyBank. All Rights Reserved.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function reviewTransfer(){
+  const account = $("account").value.trim();
+  const recipient = $("recipient").value.trim();
+  const amount = Number($("amount").value);
+  const note = $("note").value.trim();
+
+  if(!account || !recipient || !amount || amount <= 0){
+    alert("Please complete recipient details and enter a valid amount.\nSila lengkapkan maklumat penerima dan jumlah yang sah.");
+    return;
+  }
+
+  if(!Number.isFinite(amount) || amount > 1000000000){
+    alert("Invalid transfer amount.");
+    return;
+  }
+
+  $("reviewName").textContent = recipient;
+  $("reviewAccount").textContent = account;
+  $("reviewNote").textContent = note || "-";
+  $("reviewAmount").textContent = "RM " + amount.toLocaleString("en-MY",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+
+  $("transferForm").classList.add("hidden");
+  $("review").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function backToForm(){
+  $("review").classList.add("hidden");
+  $("transferForm").classList.remove("hidden");
+}
+
+function confirmTransfer(){
+  const amount = Number($("amount").value);
+
+  $("ref").textContent = "DEMO-" + Date.now().toString().slice(-10);
+  $("receiptName").textContent = $("recipient").value.trim();
+  $("receiptAccount").textContent = $("account").value.trim();
+  $("receiptAmount").textContent = "RM " + amount.toFixed(2);
+  $("receiptDate").textContent = new Date().toLocaleString("en-MY");
+
+  $("review").classList.add("hidden");
+  $("success").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>

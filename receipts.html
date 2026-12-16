@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264B">
+<title>MyBank | Receipts</title>
+<style>
+:root{--navy:#10264B;--gold:#F5C400;--bg:#F2F4F8;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243A}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:21px;font-weight:900;color:var(--gold)}
+.sub{font-size:10px;color:#ddd;letter-spacing:1px;margin-top:4px}
+.back{color:var(--gold);border:1px solid var(--gold);padding:10px;border-radius:8px;text-decoration:none;font-size:12px}
+main{max-width:780px;margin:27px auto;padding:0 15px 35px}
+h1{font-size:25px;color:var(--navy);margin-bottom:5px}
+.muted{font-size:13px;color:var(--muted)}
+.card{background:white;border:1px solid #e1e6ee;border-radius:13px;padding:19px;margin:17px 0;box-shadow:0 5px 18px #10264b0b}
+h3{font-size:16px;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#f3f5f9;padding:13px;border-radius:9px}
+.stat small{font-size:10px;color:var(--muted)}
+.stat strong{display:block;color:var(--navy);font-size:17px;margin-top:7px}
+.filters{display:flex;gap:8px;margin:15px 0}
+input,select{min-width:0;flex:1;padding:12px;border:1px solid #dce2ea;border-radius:8px;background:#fff}
+.item{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid #e8edf3}
+.item:last-child{border:0}
+.icon{width:40px;height:40px;display:grid;place-items:center;border-radius:9px;background:#edf1f7;color:var(--navy);font-weight:bold}
+.info{flex:1;min-width:0}
+.info strong{font-size:13px;color:var(--navy)}
+.info small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.amount{font-weight:bold;font-size:13px;text-align:right}
+.out{color:#b04444}.in{color:#16834b}
+.view{display:block;margin-top:6px;border:1px solid var(--navy);background:white;color:var(--navy);border-radius:6px;padding:6px 9px;font-size:10px;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:28px;font-size:13px}
+#receipt{display:none}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e5eaf0;font-size:12px}
+.line span{color:var(--muted)}
+.line strong{text-align:right;overflow-wrap:anywhere}
+.btn{width:100%;padding:13px;border:0;border-radius:8px;background:var(--navy);color:white;font-weight:bold;margin-top:12px;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.notice{background:#fff8d9;border-left:4px solid var(--gold);padding:12px;border-radius:7px;color:#6b5918;font-size:11px;line-height:1.6;margin-top:15px}
+footer{background:var(--navy);border-top:3px solid var(--gold);color:white;text-align:center;padding:20px;font-size:11px;line-height:1.8}
+@media(max-width:430px){.stats{gap:5px}.stat{padding:10px 6px}.stat strong{font-size:14px}.filters{flex-direction:column}}
+@media print{
+ body{background:white}
+ header,footer,main>#historySection{display:none!important}
+ main{margin:0;padding:0}
+ #receipt{display:block!important;border:0;box-shadow:none}
+ #receipt .no-print{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">MyBank</div><div class="sub">MLYSA FINANCIAL PLATFORM</div></div>
+ <a class="back" href="dashboard-new.html">← Dashboard</a>
+</header>
+
+<main>
+<div id="historySection">
+<h1>Transaction Receipts</h1>
+<p class="muted">Transaction History · Sejarah Transaksi</p>
+
+<section class="card">
+<h3>Transaction Overview / Ringkasan</h3>
+<div class="stats">
+ <div class="stat"><small>Total Records</small><strong id="total">0</strong></div>
+ <div class="stat"><small>Incoming</small><strong id="incoming">RM0.00</strong></div>
+ <div class="stat"><small>Outgoing</small><strong id="outgoing">RM0.00</strong></div>
+</div>
+</section>
+
+<section class="card">
+<h3>Transaction Records / Rekod Transaksi</h3>
+<div class="filters">
+ <input id="search" placeholder="Search reference or name..." oninput="render()">
+ <select id="filter" onchange="render()">
+  <option value="all">All Transactions</option>
+  <option value="incoming">Incoming</option>
+  <option value="outgoing">Outgoing</option>
+ </select>
+</div>
+<div id="list"></div>
+<div class="notice">
+DEMO MODE: Sample records only. Real transaction history will be loaded from the MyBank database after backend integration.
+<br>MOD DEMO: Rekod contoh sahaja. Sejarah transaksi sebenar akan dimuatkan selepas integrasi database.
+</div>
+</section>
+</div>
+
+<section class="card" id="receipt">
+<h3 style="text-align:center">MYBANK</h3>
+<p class="muted" style="text-align:center">TRANSACTION RECEIPT · RESIT TRANSAKSI</p>
+<div id="receiptDetails"></div>
+<div class="notice">Demonstration receipt only. Not proof of a real financial transaction.</div>
+<div class="no-print">
+<button class="btn gold" onclick="window.print()">PRINT / SAVE RECEIPT</button>
+<button class="btn" onclick="closeReceipt()">BACK TO HISTORY</button>
+</div>
+</section>
+</main>
+
+<footer><strong style="color:#F5C400">MYBANK</strong><br>Community project · Projek komuniti<br>© 2026 MyBank. All Rights Reserved.</footer>
+
+<script>
+const transactions=[
+ {id:"DEMO-TX-1001",name:"Welcome Credit",type:"incoming",amount:5000,date:"13 Dec 2026",status:"DEMO"},
+ {id:"DEMO-TX-1002",name:"Sample Transfer",type:"outgoing",amount:250,date:"13 Dec 2026",status:"DEMO"}
+];
+
+function money(n){
+ return "RM"+Number(n).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const f=document.getElementById("filter").value;
+ const rows=transactions.filter(t=>
+  (f==="all"||t.type===f)&&
+  (t.id.toLowerCase().includes(q)||t.name.toLowerCase().includes(q))
+ );
+ document.getElementById("total").textContent=transactions.length;
+ document.getElementById("incoming").textContent=money(transactions.filter(t=>t.type==="incoming").reduce((s,t)=>s+t.amount,0));
+ document.getElementById("outgoing").textContent=money(transactions.filter(t=>t.type==="outgoing").reduce((s,t)=>s+t.amount,0));
+ const list=document.getElementById("list");
+ list.innerHTML="";
+ if(!rows.length){list.innerHTML='<div class="empty">No transactions found / Tiada transaksi dijumpai</div>';return}
+ rows.forEach(t=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const icon=document.createElement("div");
+  icon.className="icon";
+  icon.textContent=t.type==="incoming"?"↓":"↑";
+  const info=document.createElement("div");
+  info.className="info";
+  const name=document.createElement("strong");
+  name.textContent=t.name;
+  const meta=document.createElement("small");
+  meta.textContent=t.id+" · "+t.date+" · "+t.status;
+  info.append(name,meta);
+  const right=document.createElement("div");
+  right.className="amount "+(t.type==="incoming"?"in":"out");
+  right.textContent=(t.type==="incoming"?"+":"-")+money(t.amount);
+  const btn=document.createElement("button");
+  btn.className="view";
+  btn.textContent="VIEW RECEIPT";
+  btn.onclick=()=>showReceipt(t.id);
+  right.appendChild(btn);
+  div.append(icon,info,right);
+  list.appendChild(div);
+ });
+}
+function showReceipt(id){
+ const t=transactions.find(x=>x.id===id);
+ if(!t)return;
+ const details=document.getElementById("receiptDetails");
+ details.innerHTML="";
+ const fields=[
+  ["Reference ID",t.id],
+  ["Description",t.name],
+  ["Transaction Type",t.type.toUpperCase()],
+  ["Amount",money(t.amount)],
+  ["Date",t.date],
+  ["Status","DEMO ONLY"]
+ ];
+ fields.forEach(([label,value])=>{
+  const row=document.createElement("div");
+  row.className="line";
+  const a=document.createElement("span");
+  a.textContent=label;
+  const b=document.createElement("strong");
+  b.textContent=value;
+  row.append(a,b);
+  details.appendChild(row);
+ });
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("receipt").style.display="block";
+ window.scrollTo(0,0);
+}
+function closeReceipt(){
+ document.getElementById("receipt").style.display="none";
+ document.getElementById("historySection").style.display="block";
+}
+render();
+</script>
+</body>
+</html>
